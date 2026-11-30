@@ -1398,6 +1398,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .shop-map iframe { display: block; width: 100%; height: 240px; border: 0; filter: grayscale(0.3) contrast(1.05); }
 .footer-addr { line-height: 1.6; }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
 
@@ -1757,7 +1758,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
       <div id="deliveryBox">
         <div class="delivery-actions">
-          <button type="button" class="btn btn-sm btn-glass" id="calcDelivery">Calculate delivery fee</button>
+          <button type="button" class="btn btn-sm btn-primary" id="pickOnMap">Pick on map</button>
+          <button type="button" class="btn btn-sm btn-glass" id="calcDelivery">Calculate from address</button>
           <button type="button" class="btn btn-sm btn-glass" id="useLocation">Use my location</button>
         </div>
         <p class="delivery-status" id="deliveryStatus" aria-live="polite"></p>
@@ -1799,6 +1801,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="products.js"></script>
+<script src="delivery-pricing.js"></script>
 <script src="main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="delivery-map.js"></script>
 </body>
 </html>

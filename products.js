@@ -324,9 +324,7 @@ const CONTACT_NUMBERS = [
    SHOP.lat / SHOP.lng  -> exact shop pin.
      Google Maps: long-press your shop pin -> the numbers at the top
      (e.g. 12.0021, 8.5210) are lat, lng.
-   DELIVERY_TIERS       -> distance (km) up to which a fee applies.
-   ROAD_FACTOR          -> only used if the free routing service is down
-                           (straight-line km x this = estimated road km).
+   Delivery fees: see delivery-pricing.js (free to 5 km, 10% off to 10 km, then ₦300/km).
    ============================================================ */
 const SHOP = {
   name: "Nawaje Perfumes & Cosmetics",
@@ -340,13 +338,3 @@ const SHOP = {
   lat: 12.010603,
   lng: 8.537059
 };
-
-const DELIVERY_TIERS = [
-  { maxKm: 1,  fee: 500 },
-  { maxKm: 3,  fee: 700 },
-  { maxKm: 5,  fee: 1000 },
-  { maxKm: 8,  fee: 1500 },
-  { maxKm: 10, fee: 2000 },
-  { maxKm: 15, fee: 2500 }
-];
-const ROAD_FACTOR = 1.3;

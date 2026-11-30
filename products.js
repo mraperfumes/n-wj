@@ -316,3 +316,37 @@ const CONTACT_NUMBERS = [
   { label: "07062359015", wa: "2347062359015", tel: "+2347062359015" },
   { label: "08035375525", wa: "2348035375525", tel: "+2348035375525" }
 ];
+
+
+/* ============================================================
+   SHOP + DELIVERY SETTINGS  (edit here, no other file needed)
+   ------------------------------------------------------------
+   SHOP.lat / SHOP.lng  -> exact shop pin.
+     Google Maps: long-press your shop pin -> the numbers at the top
+     (e.g. 12.0021, 8.5210) are lat, lng.
+   DELIVERY_TIERS       -> distance (km) up to which a fee applies.
+   ROAD_FACTOR          -> only used if the free routing service is down
+                           (straight-line km x this = estimated road km).
+   ============================================================ */
+const SHOP = {
+  name: "Nawaje Perfumes & Cosmetics",
+  addressLines: [
+    "Saban Gari Market, Milo Line",
+    "Ahmad Mai Turare Gate",
+    "Fagge, Kano"
+  ],
+  mapsUrl: "https://maps.app.goo.gl/hwa39G4waQPhTnvx6",
+  embedQuery: "Nawaje perfumes and cosmetics nig, Saban Gari market milo line Ahmad mai turare gate, Fagge, Kano",
+  lat: 12.010603,
+  lng: 8.537059
+};
+
+const DELIVERY_TIERS = [
+  { maxKm: 1,  fee: 500 },
+  { maxKm: 3,  fee: 700 },
+  { maxKm: 5,  fee: 1000 },
+  { maxKm: 8,  fee: 1500 },
+  { maxKm: 10, fee: 2000 },
+  { maxKm: 15, fee: 2500 }
+];
+const ROAD_FACTOR = 1.3;

@@ -1346,21 +1346,57 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 
-/* ---------- GPS delivery calculator ---------- */
-.delivery-location-btn { width: 100%; margin-top: 4px; border-color: rgba(201,168,106,.42); }
-.delivery-location-btn:disabled { opacity: .65; cursor: wait; }
-.delivery-status { color: var(--light-gray); font-size: .76rem; line-height: 1.5; }
-.delivery-status.is-error { color: #ff9b9b; }
-.delivery-status.is-success { color: #b9d9bd; }
-.delivery-breakdown { padding: 13px 14px; border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(255,255,255,.035); display: grid; gap: 9px; }
-.delivery-breakdown[hidden] { display: none; }
-.delivery-breakdown div, .delivery-total { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.delivery-breakdown span, .delivery-total span { color: var(--light-gray); font-size: .82rem; }
-.delivery-breakdown strong { color: var(--white); font-size: .88rem; }
-.delivery-breakdown a { color: var(--gold-light); font-size: .78rem; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
-.delivery-total { padding-top: 10px; border-top: 1px solid var(--glass-border); }
-.delivery-total strong { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold-light); }
+/* ---------- X / close buttons (fixed alignment + tap size) ---------- */
+.cart-close, .modal-close {
+  width: 44px; height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  line-height: 0;
+  font-size: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.cart-close svg, .modal-close svg { display: block; pointer-events: none; }
+.cart-item-remove {
+  width: 36px; height: 36px;
+  flex: 0 0 36px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; line-height: 0; font-size: 0;
+  border-radius: 50%;
+  align-self: flex-start;
+}
+.cart-item-remove svg { display: block; pointer-events: none; }
+.cart-drawer { height: 100vh; height: 100dvh; max-width: 100vw; }
+.cart-foot { overflow-y: auto; max-height: 62dvh; -webkit-overflow-scrolling: touch; }
+.product-modal { overflow: hidden; display: flex; flex-direction: column; }
+.product-modal .modal-body { overflow-y: auto; max-height: 88dvh; }
+.modal-close { top: 12px; right: 12px; background: rgba(18,18,18,0.85); }
 
+/* ---------- Delivery ---------- */
+.cart-breakdown { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+.cb-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--light-gray); }
+.cb-row span:last-child { color: var(--white); font-weight: 500; text-align: right; }
+.cb-total { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--glass-border); }
+.cb-total span:first-child { color: var(--white); font-weight: 600; }
+.cb-total strong { font-family: var(--font-display); font-size: 1.4rem; color: var(--gold); }
+.cart-checkout-info .dm-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.cart-checkout-info label.dm-opt { text-transform: none; letter-spacing: 0; font-size: 0.85rem; color: var(--white); font-weight: 500; position: relative; display: block; }
+.dm-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.dm-opt span { display: block; text-align: center; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); transition: all .25s; }
+.dm-opt input:checked + span { border-color: var(--gold); color: var(--gold); background: rgba(201,168,106,0.1); }
+.dm-opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.delivery-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.delivery-actions .btn { flex: 1; min-width: 130px; padding: 10px 14px; font-size: 0.78rem; }
+.delivery-status { white-space: pre-line; font-size: 0.8rem; line-height: 1.5; color: var(--light-gray); margin-top: 8px; min-height: 1.2em; }
+.delivery-status.ok { color: #7bd88f; }
+.delivery-status.warn { color: var(--gold); }
+.delivery-status.err { color: #ff8a8a; }
+.pickup-note { font-size: 0.82rem; color: var(--light-gray); line-height: 1.6; margin-top: 8px; }
+.pickup-note a { color: var(--gold); text-decoration: underline; margin-left: 4px; }
+.shop-location { margin: 22px 0 6px; }
+.shop-address { color: var(--off-white); font-size: 0.92rem; line-height: 1.7; margin-bottom: 12px; font-weight: 300; }
+.shop-map { border-radius: 14px; overflow: hidden; border: 1px solid var(--glass-border); margin-bottom: 14px; }
+.shop-map iframe { display: block; width: 100%; height: 240px; border: 0; filter: grayscale(0.3) contrast(1.05); }
+.footer-addr { line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -1555,6 +1591,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           </div>
         </div>
 
+        <div class="shop-location" id="shopLocation">
+          <p class="contact-social-label">Visit our shop</p>
+          <p class="shop-address" id="shopAddress"></p>
+          <div class="shop-map"><iframe id="shopMapFrame" title="Nawaje Perfumes location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+          <div class="contact-actions">
+            <a class="btn btn-sm btn-primary" id="shopDirections" href="#" target="_blank" rel="noopener">Get Directions</a>
+          </div>
+        </div>
+
         <div class="contact-social">
           <p class="contact-social-label">Follow us</p>
           <div class="contact-actions">
@@ -1666,6 +1711,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
       <div class="footer-col">
         <h4>Contact</h4>
+        <a class="footer-addr" id="footerAddr" href="#" target="_blank" rel="noopener"></a>
         <a href="https://wa.me/2347062359015" target="_blank" rel="noopener">WhatsApp: 07062359015</a>
         <a href="https://wa.me/2348035375525" target="_blank" rel="noopener">WhatsApp: 08035375525</a>
         <a href="tel:+2347062359015">Call: 07062359015</a>
@@ -1684,15 +1730,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
   <div class="cart-head">
     <h3>Your Cart</h3>
-    <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+    <button class="cart-close" id="cartClose" aria-label="Close cart"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 
   <div class="cart-items" id="cartItems"></div>
 
   <div class="cart-foot">
-    <div class="cart-subtotal">
-      <span>Subtotal</span>
-      <strong id="cartSubtotal">₦0</strong>
+    <div class="cart-breakdown">
+      <div class="cb-row"><span>Subtotal</span><span id="cartSubtotal">₦0</span></div>
+      <div class="cb-row"><span>Delivery</span><span id="cartDelivery">—</span></div>
+      <div class="cb-row cb-total"><span>Total</span><strong id="cartTotal">₦0</strong></div>
     </div>
 
     <div class="cart-checkout-info">
@@ -1701,17 +1748,25 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <label for="custPhone">Phone Number</label>
       <input type="tel" id="custPhone" placeholder="Phone number" autocomplete="tel">
       <label for="custAddress">Delivery Address</label>
-      <textarea id="custAddress" rows="2" placeholder="Delivery address / nearby landmark" autocomplete="street-address"></textarea>
-      <button type="button" class="btn btn-glass btn-block delivery-location-btn" id="useLocationBtn">
-        <span aria-hidden="true">⌖</span> Use my current location
-      </button>
-      <p class="delivery-status" id="deliveryStatus" role="status" aria-live="polite">Share your location to calculate the delivery fee automatically.</p>
-      <div class="delivery-breakdown" id="deliveryBreakdown" hidden>
-        <div><span>Road distance</span><strong id="deliveryDistance">—</strong></div>
-        <div><span>Delivery fee</span><strong id="deliveryFee">—</strong></div>
-        <a id="deliveryMapLink" href="#" target="_blank" rel="noopener">View delivery route</a>
+      <textarea id="custAddress" rows="2" placeholder="House no., street, area, city" autocomplete="street-address"></textarea>
+
+      <div class="dm-group" role="radiogroup" aria-label="Delivery method">
+        <label class="dm-opt"><input type="radio" name="dm" value="delivery" checked><span>Delivery</span></label>
+        <label class="dm-opt"><input type="radio" name="dm" value="pickup"><span>Pickup (free)</span></label>
       </div>
-      <div class="delivery-total"><span>Estimated order total</span><strong id="orderTotal">₦0</strong></div>
+
+      <div id="deliveryBox">
+        <div class="delivery-actions">
+          <button type="button" class="btn btn-sm btn-glass" id="calcDelivery">Calculate delivery fee</button>
+          <button type="button" class="btn btn-sm btn-glass" id="useLocation">Use my location</button>
+        </div>
+        <p class="delivery-status" id="deliveryStatus" aria-live="polite"></p>
+      </div>
+
+      <p class="pickup-note" id="pickupNote" hidden>
+        Pick up at our shop: <span id="pickupAddr"></span>
+        <a id="pickupMap" href="#" target="_blank" rel="noopener">Get directions</a>
+      </p>
     </div>
 
     <p class="cart-choose">Choose how to send your order:</p>
@@ -1731,7 +1786,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 <!-- ======= PRODUCT MODAL ======= -->
 <div class="modal-overlay" id="modalOverlay" aria-hidden="true"></div>
 <div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-hidden="true">
-  <button class="modal-close" id="modalClose" aria-label="Close product details">&times;</button>
+  <button class="modal-close" id="modalClose" aria-label="Close product details"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="modal-body" id="modalBody"></div>
 </div>
 

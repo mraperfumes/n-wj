@@ -10,112 +10,6 @@
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
   const formatNaira = (n) => "₦" + Number(n).toLocaleString("en-NG");
 
-  /* ---------- Delivery configuration ----------
-     Suggested starter pricing; adjust these values with the shop owner.
-     Base fee covers the first kilometre; each additional started kilometre
-     is charged at the configured rate. */
-  const DELIVERY_CONFIG = {
-    shopAddress: "Nawaje Perfumes and Cosmetics Nig, Saban Gari Market, Milo Line, Ahmad Mai Turare Gate, Fagge, Kano, Nigeria",
-    shopMapsUrl: "https://maps.app.goo.gl/RaJRbji2N1fkEJbd9",
-    baseFee: 500,
-    includedKm: 1,
-    extraPerKm: 200,
-    maxRadiusKm: 20
-  };
-  let customerLocation = null;
-  let deliveryQuote = null;
-
-  const setDeliveryStatus = (message, type = "") => {
-    const el = $("#deliveryStatus");
-    el.textContent = message;
-    el.className = `delivery-status${type ? ` is-${type}` : ""}`;
-  };
-
-  function renderDeliveryTotal() {
-    const fee = deliveryQuote ? deliveryQuote.fee : 0;
-    $("#orderTotal").textContent = formatNaira(cartSubtotal() + fee);
-    $("#deliveryBreakdown").hidden = !deliveryQuote;
-    if (deliveryQuote) {
-      $("#deliveryDistance").textContent = `${deliveryQuote.distanceKm.toFixed(1)} km`;
-      $("#deliveryFee").textContent = formatNaira(deliveryQuote.fee);
-      $("#deliveryMapLink").href = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(DELIVERY_CONFIG.shopAddress)}&destination=${customerLocation.latitude},${customerLocation.longitude}&travelmode=driving`;
-    }
-  }
-
-  async function getShopCoordinates() {
-    const cacheKey = "nawaje_shop_coordinates_v1";
-    try {
-      const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
-      if (cached && Number.isFinite(cached.lat) && Number.isFinite(cached.lon)) return cached;
-    } catch (_) {}
-
-    const endpoint = new URL("https://nominatim.openstreetmap.org/search");
-    endpoint.search = new URLSearchParams({ q: DELIVERY_CONFIG.shopAddress, format: "jsonv2", limit: "1" }).toString();
-    const response = await fetch(endpoint.toString(), { headers: { "Accept": "application/json" } });
-    if (!response.ok) throw new Error("Could not look up the shop location. Please try again later.");
-    const results = await response.json();
-    if (!results.length) throw new Error("The shop address could not be matched on the map. Please contact the shop to confirm its map pin.");
-    const coords = { lat: Number(results[0].lat), lon: Number(results[0].lon), displayName: results[0].display_name };
-    if (!Number.isFinite(coords.lat) || !Number.isFinite(coords.lon)) throw new Error("The shop map location is invalid.");
-    try { localStorage.setItem(cacheKey, JSON.stringify(coords)); } catch (_) {}
-    return coords;
-  }
-
-  function getCurrentPosition() {
-    return new Promise((resolve, reject) => {
-      if (!navigator.geolocation) return reject(new Error("Location is not supported by this browser."));
-      navigator.geolocation.getCurrentPosition(resolve, (error) => {
-        const messages = { 1: "Location permission was denied. You can allow it in your browser settings and try again.", 2: "Your location could not be determined. Try again somewhere with a clearer GPS signal.", 3: "Location request timed out. Please try again." };
-        reject(new Error(messages[error.code] || "Unable to get your location."));
-      }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
-    });
-  }
-
-  async function calculateDelivery() {
-    const button = $("#useLocationBtn");
-    button.disabled = true;
-    button.textContent = "Getting your location…";
-    setDeliveryStatus("Waiting for location permission. Your browser will ask before sharing GPS coordinates.");
-    try {
-      const position = await getCurrentPosition();
-      const latitude = position.coords.latitude;
-      const longitude = position.coords.longitude;
-      customerLocation = { latitude, longitude, accuracy: position.coords.accuracy };
-      setDeliveryStatus("Location found. Calculating the driving distance…");
-
-      const shop = await getShopCoordinates();
-      const routeUrl = `https://router.project-osrm.org/route/v1/driving/${shop.lon},${shop.lat};${longitude},${latitude}?overview=false&alternatives=false&steps=false`;
-      const routeResponse = await fetch(routeUrl);
-      if (!routeResponse.ok) throw new Error("The route service is temporarily unavailable. Please try again.");
-      const routeData = await routeResponse.json();
-      if (routeData.code !== "Ok" || !routeData.routes || !routeData.routes.length) throw new Error("No driving route was found for this location.");
-
-      const distanceKm = routeData.routes[0].distance / 1000;
-      if (distanceKm > DELIVERY_CONFIG.maxRadiusKm) {
-        deliveryQuote = null;
-        renderDeliveryTotal();
-        setDeliveryStatus(`This location is ${distanceKm.toFixed(1)} km away, outside the current ${DELIVERY_CONFIG.maxRadiusKm} km delivery radius. Please contact the shop.`, "error");
-        return;
-      }
-      const billableKm = Math.max(0, Math.ceil(distanceKm - DELIVERY_CONFIG.includedKm));
-      const fee = DELIVERY_CONFIG.baseFee + billableKm * DELIVERY_CONFIG.extraPerKm;
-      deliveryQuote = { distanceKm, fee };
-      renderDeliveryTotal();
-      const accuracyNote = customerLocation.accuracy > 100 ? " GPS accuracy is approximate; please confirm your address/landmark." : "";
-      setDeliveryStatus(`Delivery estimate calculated. GPS accuracy: about ${Math.round(customerLocation.accuracy)} m.${accuracyNote}`, "success");
-      const address = $("#custAddress");
-      if (!address.value.trim()) address.value = `GPS location: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
-    } catch (error) {
-      customerLocation = null;
-      deliveryQuote = null;
-      renderDeliveryTotal();
-      setDeliveryStatus(error.message || "Could not calculate delivery. Please try again.", "error");
-    } finally {
-      button.disabled = false;
-      button.innerHTML = '<span aria-hidden="true">⌖</span> Use my current location';
-    }
-  }
-
   /* ---------- State ---------- */
   let cart = [];
   try {
@@ -281,14 +175,171 @@
                 <button data-cart-inc="${p.id}" aria-label="Increase quantity">+</button>
               </div>
             </div>
-            <button class="cart-item-remove" data-cart-remove="${p.id}" aria-label="Remove ${p.name}">&times;</button>
+            <button class="cart-item-remove" data-cart-remove="${p.id}" aria-label="Remove ${p.name}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>`;
         })
         .join("");
     }
-    $("#cartSubtotal").textContent = formatNaira(cartSubtotal());
-    renderDeliveryTotal();
+    renderTotals();
   }
+
+
+  /* ---------- Delivery (free services: OSM Nominatim + OSRM + browser GPS) ---------- */
+  const delivery = { mode: "delivery", fee: null, quote: false, km: null, lat: null, lng: null, place: "" };
+
+  function haversineKm(a, b) {
+    const R = 6371, rad = (d) => (d * Math.PI) / 180;
+    const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+    const x = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+
+  function feeForKm(km) {
+    const tier = DELIVERY_TIERS.find((t) => km <= t.maxKm);
+    return tier ? tier.fee : null; // null => custom quotation
+  }
+
+  function withTimeout(url, ms) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    return fetch(url, { signal: ctrl.signal }).finally(() => clearTimeout(t));
+  }
+
+  async function geocode(address) {
+    // Bias results toward Kano, but do not restrict (nationwide delivery)
+    const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ng" +
+      "&viewbox=8.30,12.20,8.75,11.80&bounded=0&q=" + encodeURIComponent(address);
+    const res = await withTimeout(url, 8000);
+    if (!res.ok) throw new Error("geocode");
+    const data = await res.json();
+    if (!data.length) return null;
+    return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon), place: data[0].display_name };
+  }
+
+  async function reverseGeocode(lat, lng) {
+    try {
+      const res = await withTimeout(
+        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`, 8000);
+      const d = await res.json();
+      return d && d.display_name ? d.display_name : "";
+    } catch (e) { return ""; }
+  }
+
+  async function roadKm(from, to) {
+    try {
+      const url = `https://router.project-osrm.org/route/v1/driving/${from.lng},${from.lat};${to.lng},${to.lat}?overview=false`;
+      const res = await withTimeout(url, 7000);
+      const d = await res.json();
+      if (d.code === "Ok" && d.routes && d.routes[0]) return { km: d.routes[0].distance / 1000, est: false };
+    } catch (e) { /* fall through */ }
+    return { km: haversineKm(from, to) * ROAD_FACTOR, est: true };
+  }
+
+  function setStatus(msg, cls) {
+    const el = $("#deliveryStatus");
+    el.textContent = msg;
+    el.className = "delivery-status" + (cls ? " " + cls : "");
+  }
+
+  function resetDelivery() {
+    delivery.fee = null; delivery.quote = false; delivery.km = null;
+    delivery.lat = delivery.lng = null; delivery.place = "";
+    setStatus("", "");
+    renderTotals();
+  }
+
+  function applyDistance(km, est) {
+    delivery.km = Math.round(km * 10) / 10;
+    const fee = feeForKm(delivery.km);
+    const approx = est ? " (estimated)" : "";
+    if (fee === null) {
+      delivery.fee = null; delivery.quote = true;
+      setStatus(`About ${delivery.km} km away${approx}. Beyond 15 km we give a custom delivery quotation — we'll confirm it on WhatsApp.`, "warn");
+    } else {
+      delivery.fee = fee; delivery.quote = false;
+      setStatus(`About ${delivery.km} km away${approx} → delivery ${formatNaira(fee)}.` +
+        (delivery.place ? `\nFound: ${delivery.place}` : ""), "ok");
+    }
+    renderTotals();
+  }
+
+  async function calculateDelivery() {
+    const address = $("#custAddress").value.trim();
+    if (!address) { setStatus("Type your delivery address first (or tap “Use my location”).", "err"); $("#custAddress").focus(); return; }
+    const btn = $("#calcDelivery");
+    btn.disabled = true; setStatus("Finding your address…", "");
+    try {
+      const hit = await geocode(address);
+      if (!hit) { setStatus("We couldn't find that address. Add the area/city (e.g. “Nasarawa GRA, Kano”) or tap “Use my location”.", "err"); return; }
+      delivery.lat = hit.lat; delivery.lng = hit.lng; delivery.place = hit.place;
+      setStatus("Measuring distance…", "");
+      const r = await roadKm({ lat: SHOP.lat, lng: SHOP.lng }, hit);
+      applyDistance(r.km, r.est);
+    } catch (e) {
+      setStatus("Couldn't reach the map service. Check your connection and try again — or send the order and we'll confirm delivery on WhatsApp.", "err");
+    } finally { btn.disabled = false; }
+  }
+
+  function useMyLocation() {
+    if (!navigator.geolocation) { setStatus("Location isn't supported on this device.", "err"); return; }
+    const btn = $("#useLocation");
+    btn.disabled = true; setStatus("Getting your location…", "");
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      try {
+        const here = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        delivery.lat = here.lat; delivery.lng = here.lng;
+        const name = await reverseGeocode(here.lat, here.lng);
+        delivery.place = name;
+        const addr = $("#custAddress");
+        if (!addr.value.trim() && name) addr.value = name;
+        const r = await roadKm({ lat: SHOP.lat, lng: SHOP.lng }, here);
+        applyDistance(r.km, r.est);
+      } catch (e) {
+        setStatus("Couldn't measure the distance. Try typing your address instead.", "err");
+      } finally { btn.disabled = false; }
+    }, () => {
+      btn.disabled = false;
+      setStatus("Location permission denied. Type your address and tap “Calculate delivery fee”.", "err");
+    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+  }
+
+  function deliveryLabel() {
+    if (delivery.mode === "pickup") return "Free (pickup)";
+    if (delivery.quote) return "Quote on WhatsApp";
+    if (delivery.fee === null) return "—";
+    return formatNaira(delivery.fee);
+  }
+
+  function renderTotals() {
+    const sub = cartSubtotal();
+    const fee = delivery.mode === "delivery" && delivery.fee ? delivery.fee : 0;
+    $("#cartSubtotal").textContent = formatNaira(sub);
+    $("#cartDelivery").textContent = deliveryLabel();
+    $("#cartTotal").textContent = formatNaira(sub + fee) + (delivery.mode === "delivery" && delivery.quote ? " + delivery" : "");
+  }
+
+  function setMode(mode) {
+    delivery.mode = mode;
+    $("#deliveryBox").hidden = mode === "pickup";
+    $("#pickupNote").hidden = mode !== "pickup";
+    renderTotals();
+  }
+
+  function initShopInfo() {
+    const addrText = SHOP.addressLines.join(", ");
+    const sa = $("#shopAddress"); if (sa) sa.innerHTML = SHOP.addressLines.join("<br>");
+    const sd = $("#shopDirections"); if (sd) sd.href = SHOP.mapsUrl;
+    const fr = $("#shopMapFrame");
+    if (fr) fr.src = "https://maps.google.com/maps?q=" + encodeURIComponent(SHOP.embedQuery) + "&z=16&output=embed";
+    const fa = $("#footerAddr"); if (fa) { fa.textContent = addrText; fa.href = SHOP.mapsUrl; }
+    $("#pickupAddr").textContent = addrText;
+    $("#pickupMap").href = SHOP.mapsUrl;
+  }
+
+  $("#calcDelivery").addEventListener("click", calculateDelivery);
+  $("#useLocation").addEventListener("click", useMyLocation);
+  $$('input[name="dm"]').forEach((r) => r.addEventListener("change", () => setMode(r.value)));
+  $("#custAddress").addEventListener("input", () => { if (delivery.fee !== null || delivery.quote) resetDelivery(); });
 
   /* ---------- Cart Drawer ---------- */
   const cartDrawer = $("#cartDrawer");
@@ -327,20 +378,25 @@
         "---"
       );
     });
-    lines.push(`Products subtotal: ${formatNaira(cartSubtotal())}`);
-    if (deliveryQuote) {
-      lines.push(`Road distance: ${deliveryQuote.distanceKm.toFixed(1)} km`);
-      lines.push(`Estimated delivery fee: ${formatNaira(deliveryQuote.fee)}`);
-      lines.push(`Estimated order total: ${formatNaira(cartSubtotal() + deliveryQuote.fee)}`);
+    const sub = cartSubtotal();
+    lines.push(`Subtotal: ${formatNaira(sub)}`);
+    if (delivery.mode === "pickup") {
+      lines.push("Delivery: Pickup at shop (free)", `Grand Total: ${formatNaira(sub)}`, "");
+    } else if (delivery.quote) {
+      lines.push(`Delivery: custom quote needed (~${delivery.km} km)`,
+        `Grand Total: ${formatNaira(sub)} + delivery (to be confirmed)`, "");
     } else {
-      lines.push("Delivery fee: To be confirmed by the shop");
-      lines.push(`Estimated order total before delivery: ${formatNaira(cartSubtotal())}`);
+      lines.push(`Delivery fee: ${formatNaira(delivery.fee || 0)} (~${delivery.km} km)`,
+        `Grand Total: ${formatNaira(sub + (delivery.fee || 0))}`, "");
     }
-    lines.push("");
     lines.push(`Customer name: ${name || "—"}`);
     lines.push(`Phone: ${phone || "—"}`);
-    lines.push(`Delivery address: ${address || "—"}`);
-    if (customerLocation) lines.push(`Customer GPS: https://www.google.com/maps?q=${customerLocation.latitude},${customerLocation.longitude}`);
+    if (delivery.mode === "pickup") {
+      lines.push("Method: Pickup at shop");
+    } else {
+      lines.push(`Delivery address: ${address || "—"}`);
+      if (delivery.lat !== null) lines.push(`Map pin: https://www.google.com/maps?q=${delivery.lat.toFixed(6)},${delivery.lng.toFixed(6)}`);
+    }
     lines.push("", "Thank you.");
     return lines.join("\n");
   }
@@ -350,12 +406,13 @@
       showToast("Your cart is empty");
       return;
     }
+    if (delivery.mode === "delivery" && delivery.fee === null && !delivery.quote) {
+      showToast("Please calculate your delivery fee first");
+      $("#calcDelivery").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     const num = CONTACT_NUMBERS[numberIndex];
     if (!num) return;
-    if (!deliveryQuote) {
-      const proceed = window.confirm("A delivery fee has not been calculated. The shop will confirm the delivery charge on WhatsApp. Continue?");
-      if (!proceed) return;
-    }
     const msg = buildOrderMessage();
     const url = `https://wa.me/${num.wa}?text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank", "noopener");
@@ -507,10 +564,10 @@
   /* ---------- Checkout buttons ---------- */
   $("#checkoutBtn1").addEventListener("click", () => checkout(0));
   $("#checkoutBtn2").addEventListener("click", () => checkout(1));
-  $("#useLocationBtn").addEventListener("click", calculateDelivery);
 
   /* ---------- Init ---------- */
   $("#year").textContent = new Date().getFullYear();
+  initShopInfo();
   renderFeatured();
   renderFilters();
   renderShop();
@@ -518,4 +575,3 @@
   renderCartItems();
   observeReveals();
 })();
-                                    

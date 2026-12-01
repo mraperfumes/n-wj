@@ -3,1402 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Nawaje Perfumes — Premium luxury attars and fragrances in Nigeria. Shop concentrated perfume oils, oud, musk and more. Order easily on WhatsApp.">
+<meta name="description" content="Nawaje Perfumes — Premium luxury attars and fragrances. Shop concentrated perfume oils, oud, musk and more. Worldwide delivery distance calculation where routing is available.">
 <meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://nawajeperfumes.name.ng/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23c9a86a' font-family='Georgia,serif'%3EN%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nawaje Perfumes — Luxury Fragrances Nigeria">
+<meta property="og:description" content="Premium luxury attars and fragrances. Order easily on WhatsApp.">
+<meta property="og:url" content="https://nawajeperfumes.name.ng/">
+<meta property="og:image" content="https://nawajeperfumes.name.ng/manjul.jpg">
 <title>Nawaje Perfumes — Luxury Fragrances Nigeria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   NAWAJE PERFUMES — Premium Liquid-Glass Design System
-   ============================================================ */
-
-:root {
-  --black: #0a0a0a;
-  --charcoal: #161616;
-  --dark-gray: #222222;
-  --mid-gray: #3a3a3a;
-  --light-gray: #9a9a9a;
-  --white: #ffffff;
-  --off-white: #f5f5f5;
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-bg-strong: rgba(255, 255, 255, 0.07);
-  --glass-border: rgba(255, 255, 255, 0.09);
-  --glass-border-light: rgba(255, 255, 255, 0.14);
-  --gold: #c9a86a;
-  --gold-light: #e8d5b0;
-  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.45);
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
-  --radius: 16px;
-  --radius-sm: 10px;
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: var(--font-body);
-  background: var(--black);
-  color: var(--off-white);
-  line-height: 1.6;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-img { max-width: 100%; display: block; }
-
-a { color: inherit; text-decoration: none; }
-
-button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-
-::selection { background: var(--gold); color: var(--black); }
-
-/* ---------- Utility ---------- */
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius);
-}
-
-.section { padding: 90px 0; position: relative; }
-
-.section-head {
-  text-align: center;
-  max-width: 640px;
-  margin: 0 auto 56px;
-}
-
-.section-eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 14px;
-  font-weight: 600;
-}
-
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--white);
-}
-
-.section-title em {
-  font-style: italic;
-  background: linear-gradient(120deg, var(--gold-light), var(--gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.section-sub {
-  margin-top: 16px;
-  color: var(--light-gray);
-  font-size: 1rem;
-  font-weight: 300;
-}
-
-/* ---------- Buttons ---------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 32px;
-  border-radius: 100px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  transition: all 0.35s var(--ease);
-  position: relative;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--white), #d9d9d9);
-  color: var(--black);
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.12);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.2);
-}
-
-.btn-glass {
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border-light);
-  color: var(--white);
-}
-
-.btn-glass:hover {
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
-}
-
-.btn-sm { padding: 10px 20px; font-size: 0.82rem; }
-
-.btn-block { width: 100%; }
-
-/* ---------- Navigation ---------- */
-.nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 900;
-  transition: all 0.4s var(--ease);
-}
-
-.nav.scrolled {
-  background: rgba(10, 10, 10, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.nav-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  z-index: 1001;
-}
-
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--black);
-  background: linear-gradient(135deg, var(--white), #c0c0c0);
-  box-shadow: 0 2px 12px rgba(255, 255, 255, 0.2);
-}
-
-.brand-text {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--white);
-  letter-spacing: 0.02em;
-}
-
-.brand-text em {
-  font-style: italic;
-  color: var(--gold);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.nav-link {
-  padding: 8px 16px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--light-gray);
-  border-radius: 100px;
-  transition: all 0.3s var(--ease);
-  position: relative;
-}
-
-.nav-link:hover, .nav-link.active {
-  color: var(--white);
-  background: var(--glass-bg-strong);
-}
-
-.nav-cart-link {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cart-badge {
-  background: var(--gold);
-  color: var(--black);
-  font-size: 0.68rem;
-  font-weight: 700;
-  min-width: 18px;
-  height: 18px;
-  border-radius: 100px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 5px;
-}
-
-.nav-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  padding: 8px;
-  z-index: 1001;
-}
-
-.nav-toggle span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: var(--white);
-  border-radius: 2px;
-  transition: all 0.35s var(--ease);
-}
-
-.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-toggle.open span:nth-child(2) { opacity: 0; }
-.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* ---------- Hero ---------- */
-.hero {
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  padding: 100px 20px 60px;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.hero-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.5;
-}
-
-.orb-1 {
-  width: 480px; height: 480px;
-  background: radial-gradient(circle, rgba(201, 168, 106, 0.35), transparent 70%);
-  top: -10%; right: -8%;
-  animation: float1 14s ease-in-out infinite;
-}
-
-.orb-2 {
-  width: 380px; height: 380px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 70%);
-  bottom: 5%; left: -6%;
-  animation: float2 18s ease-in-out infinite;
-}
-
-.orb-3 {
-  width: 260px; height: 260px;
-  background: radial-gradient(circle, rgba(120, 120, 120, 0.3), transparent 70%);
-  top: 40%; left: 35%;
-  animation: float1 20s ease-in-out infinite reverse;
-}
-
-@keyframes float1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-30px, 40px) scale(1.08); }
-}
-
-@keyframes float2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(40px, -30px) scale(1.05); }
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 760px;
-  text-align: center;
-}
-
-.hero-glass {
-  background: rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--glass-border-light);
-  border-radius: 28px;
-  padding: clamp(40px, 7vw, 72px) clamp(24px, 5vw, 64px);
-  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-glass::before {
-  content: '';
-  position: absolute;
-  top: -60%;
-  left: -30%;
-  width: 80%;
-  height: 200%;
-  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-  transform: rotate(15deg);
-  pointer-events: none;
-}
-
-.hero-eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 22px;
-  font-weight: 600;
-}
-
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 10vw, 5.5rem);
-  font-weight: 700;
-  line-height: 1.05;
-  color: var(--white);
-  margin-bottom: 22px;
-}
-
-.hero-title .line { display: block; }
-
-.hero-title .italic {
-  font-style: italic;
-  background: linear-gradient(120deg, var(--white) 20%, var(--gold-light) 50%, var(--gold) 80%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-tagline {
-  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
-  font-weight: 300;
-  color: var(--light-gray);
-  max-width: 520px;
-  margin: 0 auto 36px;
-  line-height: 1.75;
-}
-
-.hero-cta {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.hero-scroll {
-  position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 40px;
-  border: 1.5px solid var(--glass-border-light);
-  border-radius: 14px;
-  display: flex;
-  justify-content: center;
-  padding-top: 8px;
-}
-
-.hero-scroll span {
-  width: 3px;
-  height: 8px;
-  background: var(--gold);
-  border-radius: 3px;
-  animation: scrollDot 1.8s ease-in-out infinite;
-}
-
-@keyframes scrollDot {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  50% { transform: translateY(10px); opacity: 0.3; }
-}
-
-/* ---------- Product Grid & Cards ---------- */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 24px;
-}
-
-.product-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-
-.product-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-card), 0 0 0 1px var(--glass-border-light);
-  border-color: var(--glass-border-light);
-}
-
-.product-card::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-.product-card:hover::after { opacity: 1; }
-
-.product-img-wrap {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: linear-gradient(160deg, #1a1a1a, #0d0d0d);
-}
-
-.product-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s var(--ease);
-}
-
-.product-card:hover .product-img-wrap img { transform: scale(1.06); }
-
-.product-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: rgba(10, 10, 10, 0.7);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--glass-border-light);
-  color: var(--gold-light);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-radius: 100px;
-  z-index: 2;
-}
-
-.product-info {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 8px;
-}
-
-.product-cat {
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 600;
-}
-
-.product-name {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--white);
-  line-height: 1.25;
-}
-
-.product-desc {
-  font-size: 0.84rem;
-  color: var(--light-gray);
-  font-weight: 300;
-  line-height: 1.55;
-  flex: 1;
-}
-
-.product-price {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--white);
-  margin-top: 4px;
-}
-
-.product-price span { color: var(--gold); }
-
-.product-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.product-actions .btn { flex: 1; padding: 11px 14px; font-size: 0.8rem; }
-
-/* ---------- Filter Bar ---------- */
-.filter-bar {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 44px;
-}
-
-.filter-btn {
-  padding: 9px 22px;
-  border-radius: 100px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--light-gray);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: all 0.3s var(--ease);
-}
-
-.filter-btn:hover { color: var(--white); border-color: var(--glass-border-light); }
-
-.filter-btn.active {
-  background: var(--white);
-  color: var(--black);
-  border-color: var(--white);
-  font-weight: 600;
-}
-
-/* ---------- Why / How ---------- */
-.why-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 22px;
-}
-
-.why-card {
-  padding: 34px 28px;
-  text-align: left;
-  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
-}
-
-.why-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--glass-border-light);
-}
-
-.why-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: rgba(201, 168, 106, 0.1);
-  border: 1px solid rgba(201, 168, 106, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  margin-bottom: 20px;
-}
-
-.why-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--white);
-  margin-bottom: 10px;
-}
-
-.why-card p {
-  font-size: 0.86rem;
-  color: var(--light-gray);
-  font-weight: 300;
-  line-height: 1.65;
-}
-
-.how-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 22px;
-  counter-reset: step;
-}
-
-.how-step {
-  padding: 36px 28px;
-  position: relative;
-  transition: transform 0.4s var(--ease);
-}
-
-.how-step:hover { transform: translateY(-5px); }
-
-.how-num {
-  font-family: var(--font-display);
-  font-size: 3rem;
-  font-weight: 700;
-  font-style: italic;
-  background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(201,168,106,0.4));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: block;
-  margin-bottom: 14px;
-  line-height: 1;
-}
-
-.how-step h3 {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: var(--white);
-  margin-bottom: 10px;
-}
-
-.how-step p {
-  font-size: 0.86rem;
-  color: var(--light-gray);
-  font-weight: 300;
-  line-height: 1.65;
-}
-
-/* ---------- Contact ---------- */
-.contact-wrap { padding: clamp(36px, 6vw, 64px); }
-
-.contact-info { max-width: 720px; margin: 0 auto; text-align: center; }
-
-.contact-text {
-  color: var(--light-gray);
-  font-weight: 300;
-  margin: 18px 0 40px;
-}
-
-.contact-methods {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-.contact-method {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  padding: 26px 22px;
-  text-align: center;
-  transition: border-color 0.3s var(--ease);
-}
-
-.contact-method:hover { border-color: var(--glass-border-light); }
-
-.contact-method-head {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: var(--gold);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.contact-number {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 18px;
-  letter-spacing: 0.03em;
-}
-
-.contact-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
-/* ---------- Policies ---------- */
-.policy-tabs {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: 32px;
-}
-
-.policy-tab {
-  padding: 11px 26px;
-  border-radius: 100px;
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--light-gray);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  transition: all 0.3s var(--ease);
-}
-
-.policy-tab:hover { color: var(--white); }
-
-.policy-tab.active {
-  background: var(--white);
-  color: var(--black);
-  font-weight: 600;
-}
-
-.policy-panel {
-  display: none;
-  max-width: 780px;
-  margin: 0 auto;
-  padding: clamp(28px, 5vw, 48px);
-}
-
-.policy-panel.active { display: block; animation: fadeUp 0.45s var(--ease); }
-
-.policy-panel h3 {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  color: var(--white);
-  margin-bottom: 20px;
-}
-
-.policy-panel p {
-  color: var(--light-gray);
-  font-weight: 300;
-  font-size: 0.92rem;
-  margin-bottom: 14px;
-  line-height: 1.75;
-}
-
-.policy-panel ul {
-  margin: 0 0 18px 20px;
-  color: var(--light-gray);
-  font-weight: 300;
-  font-size: 0.92rem;
-}
-
-.policy-panel li { margin-bottom: 10px; line-height: 1.65; }
-
-.refund-note {
-  background: rgba(201, 168, 106, 0.08);
-  border: 1px solid rgba(201, 168, 106, 0.3);
-  border-radius: var(--radius-sm);
-  padding: 18px 22px;
-  margin-bottom: 20px;
-}
-
-.refund-highlight {
-  color: var(--gold-light) !important;
-  font-weight: 600 !important;
-  margin-bottom: 0 !important;
-  font-size: 1rem !important;
-}
-
-.policy-note {
-  font-size: 0.84rem !important;
-  font-style: italic;
-  border-top: 1px solid var(--glass-border);
-  padding-top: 16px;
-  margin-top: 20px;
-}
-
-/* ---------- Footer ---------- */
-.footer {
-  border-top: 1px solid var(--glass-border);
-  background: linear-gradient(180deg, var(--black), #050505);
-  padding: 64px 0 0;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 40px;
-  padding-bottom: 48px;
-}
-
-.footer-brand p {
-  margin-top: 18px;
-  font-size: 0.86rem;
-  color: var(--light-gray);
-  font-weight: 300;
-  line-height: 1.7;
-  max-width: 300px;
-}
-
-.footer-col h4 {
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 18px;
-  font-weight: 600;
-}
-
-.footer-col a {
-  display: block;
-  font-size: 0.88rem;
-  color: var(--light-gray);
-  margin-bottom: 12px;
-  font-weight: 300;
-  transition: color 0.3s;
-}
-
-.footer-col a:hover { color: var(--white); }
-
-.footer-bottom {
-  border-top: 1px solid var(--glass-border);
-  padding: 22px 0;
-  text-align: center;
-}
-
-.footer-bottom p {
-  font-size: 0.8rem;
-  color: var(--mid-gray);
-  font-weight: 300;
-}
-
-/* ---------- Social ---------- */
-.social-links { display: flex; gap: 10px; margin-top: 20px; }
-.social-links a {
-  width: 38px; height: 38px;
-  display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 50%;
-  border: 1px solid var(--glass-border-light);
-  background: var(--glass-bg);
-  color: var(--light-gray);
-  transition: color 0.3s, border-color 0.3s, transform 0.3s;
-}
-.social-links a:hover { color: var(--gold); border-color: var(--gold); transform: translateY(-2px); }
-.contact-social { margin-top: 36px; }
-.contact-social-label {
-  color: var(--gold);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-.social-btn { display: inline-flex; align-items: center; gap: 8px; }
-
-/* ---------- Cart Drawer ---------- */
-.cart-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  z-index: 950;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s var(--ease);
-}
-
-.cart-overlay.open { opacity: 1; pointer-events: auto; }
-
-.cart-drawer {
-  position: fixed;
-  top: 0; right: 0;
-  width: min(430px, 100vw);
-  height: 100dvh;
-  background: rgba(16, 16, 16, 0.92);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border-left: 1px solid var(--glass-border-light);
-  z-index: 960;
-  transform: translateX(105%);
-  transition: transform 0.45s var(--ease);
-  display: flex;
-  flex-direction: column;
-}
-
-.cart-drawer.open { transform: translateX(0); }
-
-.cart-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 22px 24px;
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.cart-head h3 {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  color: var(--white);
-}
-
-.cart-close, .modal-close {
-  width: 38px; height: 38px;
-  border-radius: 50%;
-  background: var(--glass-bg-strong);
-  border: 1px solid var(--glass-border);
-  color: var(--white);
-  font-size: 1.3rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s;
-}
-
-.cart-close:hover, .modal-close:hover { background: rgba(255,255,255,0.14); }
-
-.cart-items {
-  flex: 1;
-  overflow-y: auto;
-  padding: 18px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.cart-empty {
-  text-align: center;
-  color: var(--light-gray);
-  padding: 50px 20px;
-  font-weight: 300;
-}
-
-.cart-empty-icon { font-size: 2.4rem; margin-bottom: 12px; opacity: 0.4; }
-
-.cart-item {
-  display: flex;
-  gap: 14px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-  align-items: center;
-}
-
-.cart-item-img {
-  width: 64px; height: 64px;
-  border-radius: 8px;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.cart-item-info { flex: 1; min-width: 0; }
-
-.cart-item-name {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--white);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cart-item-price {
-  font-size: 0.8rem;
-  color: var(--gold);
-  font-weight: 600;
-  margin: 3px 0 8px;
-}
-
-.cart-qty {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.cart-qty button {
-  width: 26px; height: 26px;
-  border-radius: 6px;
-  background: var(--glass-bg-strong);
-  border: 1px solid var(--glass-border);
-  color: var(--white);
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.25s;
-}
-
-.cart-qty button:hover { background: rgba(255,255,255,0.14); }
-
-.cart-qty span { font-size: 0.88rem; font-weight: 600; min-width: 18px; text-align: center; }
-
-.cart-item-remove {
-  color: var(--light-gray);
-  font-size: 1.1rem;
-  padding: 6px;
-  transition: color 0.25s;
-  flex-shrink: 0;
-}
-
-.cart-item-remove:hover { color: #ff6b6b; }
-
-.cart-foot {
-  border-top: 1px solid var(--glass-border);
-  padding: 20px 24px 26px;
-}
-
-.cart-subtotal {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.cart-subtotal span { font-size: 0.9rem; color: var(--light-gray); }
-
-.cart-subtotal strong {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  color: var(--white);
-}
-
-.cart-checkout-info {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.cart-checkout-info label {
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 600;
-}
-
-.cart-checkout-info input,
-.cart-checkout-info textarea {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--glass-border);
-  border-radius: 8px;
-  padding: 11px 14px;
-  color: var(--white);
-  font-family: inherit;
-  font-size: 0.88rem;
-  resize: none;
-  transition: border-color 0.3s;
-}
-
-.cart-checkout-info input:focus,
-.cart-checkout-info textarea:focus {
-  outline: none;
-  border-color: var(--gold);
-}
-
-.cart-checkout-info input::placeholder,
-.cart-checkout-info textarea::placeholder { color: var(--mid-gray); }
-
-.cart-choose {
-  font-size: 0.78rem;
-  color: var(--light-gray);
-  margin-bottom: 10px;
-  text-align: center;
-}
-
-.cart-checkout-btns { display: flex; flex-direction: column; gap: 10px; }
-
-/* ---------- Product Modal ---------- */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 970;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s var(--ease);
-}
-
-.modal-overlay.open { opacity: 1; pointer-events: auto; }
-
-.product-modal {
-  position: fixed;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%) scale(0.94);
-  width: min(860px, calc(100vw - 32px));
-  max-height: 88dvh;
-  overflow-y: auto;
-  background: rgba(18, 18, 18, 0.95);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-  border: 1px solid var(--glass-border-light);
-  border-radius: 22px;
-  z-index: 980;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.4s var(--ease);
-}
-
-.product-modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
-
-.modal-close {
-  position: absolute;
-  top: 16px; right: 16px;
-  z-index: 2;
-}
-
-.modal-body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-}
-
-.modal-img-wrap {
-  position: relative;
-  min-height: 320px;
-  background: linear-gradient(160deg, #1c1c1c, #0c0c0c);
-}
-
-.modal-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: absolute;
-  inset: 0;
-}
-
-.modal-info { padding: clamp(28px, 4vw, 44px); }
-
-.modal-info .product-cat { margin-bottom: 10px; }
-
-.modal-info h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  color: var(--white);
-  margin-bottom: 14px;
-  line-height: 1.2;
-}
-
-.modal-price {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--gold);
-  margin-bottom: 18px;
-}
-
-.modal-desc {
-  color: var(--light-gray);
-  font-weight: 300;
-  font-size: 0.92rem;
-  line-height: 1.75;
-  margin-bottom: 28px;
-}
-
-.modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-.modal-actions .btn { flex: 1; min-width: 150px; }
-
-/* ---------- Floating WhatsApp ---------- */
-.fab-whatsapp {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #25d366, #128c7e);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--white);
-  z-index: 800;
-  box-shadow: 0 6px 24px rgba(18, 140, 126, 0.45);
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-}
-
-.fab-whatsapp:hover {
-  transform: scale(1.08);
-  box-shadow: 0 8px 32px rgba(18, 140, 126, 0.6);
-}
-
-/* ---------- Toast ---------- */
-.toast {
-  position: fixed;
-  bottom: 96px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: rgba(20, 20, 20, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border-light);
-  color: var(--white);
-  padding: 13px 26px;
-  border-radius: 100px;
-  font-size: 0.86rem;
-  font-weight: 500;
-  z-index: 990;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.4s var(--ease);
-  white-space: nowrap;
-}
-
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* ---------- Reveal Animations ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .modal-body { grid-template-columns: 1fr; }
-  .modal-img-wrap { min-height: 260px; position: relative; }
-  .modal-img-wrap img { position: relative; height: 260px; }
-}
-
-@media (max-width: 768px) {
-  .section { padding: 64px 0; }
-
-  .nav-toggle { display: flex; }
-
-  .nav-links {
-    position: fixed;
-    top: 0; right: 0;
-    width: min(320px, 85vw);
-    height: 100dvh;
-    background: rgba(12, 12, 12, 0.96);
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
-    border-left: 1px solid var(--glass-border-light);
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
-    gap: 8px;
-    padding: 80px 28px 40px;
-    transform: translateX(105%);
-    transition: transform 0.45s var(--ease);
-    z-index: 1000;
-  }
-
-  .nav-links.open { transform: translateX(0); }
-
-  .nav-link {
-    font-size: 1.05rem;
-    padding: 14px 20px;
-    border-radius: 12px;
-  }
-
-  .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
-
-  .product-info { padding: 14px; }
-
-  .product-name { font-size: 1.02rem; }
-
-  .product-desc { display: none; }
-
-  .product-actions { flex-direction: column; gap: 8px; }
-
-  .product-actions .btn { width: 100%; }
-
-  .hero-cta .btn { width: 100%; max-width: 320px; }
-
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-
-  .contact-actions { flex-direction: column; }
-
-  .contact-actions .btn { width: 100%; }
-
-  .fab-whatsapp { width: 50px; height: 50px; bottom: 16px; right: 16px; }
-}
-
-@media (max-width: 400px) {
-  .product-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .product-actions .btn { padding: 9px 10px; font-size: 0.72rem; }
-}
-
-/* ---------- Reduced Motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  html { scroll-behavior: auto; }
-}
-
-
-/* ---------- X / close buttons (fixed alignment + tap size) ---------- */
-.cart-close, .modal-close {
-  width: 44px; height: 44px;
-  flex: 0 0 44px;
-  padding: 0;
-  line-height: 0;
-  font-size: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-.cart-close svg, .modal-close svg { display: block; pointer-events: none; }
-.cart-item-remove {
-  width: 36px; height: 36px;
-  flex: 0 0 36px;
-  display: flex; align-items: center; justify-content: center;
-  padding: 0; line-height: 0; font-size: 0;
-  border-radius: 50%;
-  align-self: flex-start;
-}
-.cart-item-remove svg { display: block; pointer-events: none; }
-.cart-drawer { height: 100vh; height: 100dvh; max-width: 100vw; }
-.cart-foot { overflow-y: auto; max-height: 62dvh; -webkit-overflow-scrolling: touch; }
-.product-modal { overflow: hidden; display: flex; flex-direction: column; }
-.product-modal .modal-body { overflow-y: auto; max-height: 88dvh; }
-.modal-close { top: 12px; right: 12px; background: rgba(18,18,18,0.85); }
-
-/* ---------- Delivery ---------- */
-.cart-breakdown { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
-.cb-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--light-gray); }
-.cb-row span:last-child { color: var(--white); font-weight: 500; text-align: right; }
-.cb-total { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--glass-border); }
-.cb-total span:first-child { color: var(--white); font-weight: 600; }
-.cb-total strong { font-family: var(--font-display); font-size: 1.4rem; color: var(--gold); }
-.cart-checkout-info .dm-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
-.cart-checkout-info label.dm-opt { text-transform: none; letter-spacing: 0; font-size: 0.85rem; color: var(--white); font-weight: 500; position: relative; display: block; }
-.dm-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.dm-opt span { display: block; text-align: center; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); transition: all .25s; }
-.dm-opt input:checked + span { border-color: var(--gold); color: var(--gold); background: rgba(201,168,106,0.1); }
-.dm-opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
-.delivery-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-.delivery-actions .btn { flex: 1; min-width: 130px; padding: 10px 14px; font-size: 0.78rem; }
-.delivery-status { white-space: pre-line; font-size: 0.8rem; line-height: 1.5; color: var(--light-gray); margin-top: 8px; min-height: 1.2em; }
-.delivery-status.ok { color: #7bd88f; }
-.delivery-status.warn { color: var(--gold); }
-.delivery-status.err { color: #ff8a8a; }
-.pickup-note { font-size: 0.82rem; color: var(--light-gray); line-height: 1.6; margin-top: 8px; }
-.pickup-note a { color: var(--gold); text-decoration: underline; margin-left: 4px; }
-.shop-location { margin: 22px 0 6px; }
-.shop-address { color: var(--off-white); font-size: 0.92rem; line-height: 1.7; margin-bottom: 12px; font-weight: 300; }
-.shop-map { border-radius: 14px; overflow: hidden; border: 1px solid var(--glass-border); margin-bottom: 14px; }
-.shop-map iframe { display: block; width: 100%; height: 240px; border: 0; filter: grayscale(0.3) contrast(1.05); }
-.footer-addr { line-height: 1.6; }
-</style>
+<link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+
 </head>
 <body>
 
@@ -1420,6 +40,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         Cart <span class="cart-badge" id="cartBadge">0</span>
       </a>
     </nav>
+
+    <div class="nawaje-language" role="group" aria-label="Choose language">
+      <button type="button" data-language="en" aria-pressed="true">EN</button>
+      <button type="button" data-language="ha" aria-pressed="false">HA</button>
+    </div>
 
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -1515,8 +140,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <div class="why-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
         </div>
-        <h3>Fast Nationwide Delivery</h3>
-        <p>Quick, reliable delivery to every state in Nigeria.</p>
+        <h3>Delivery Across Nigeria</h3>
+        <p>We deliver across Nigeria. Free within 5 km of our shop; beyond that the fee is calculated by road distance.</p>
       </div>
       <div class="why-card glass reveal">
         <div class="why-icon">
@@ -1756,7 +381,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <label class="dm-opt"><input type="radio" name="dm" value="pickup"><span>Pickup (free)</span></label>
       </div>
 
-      <div id="deliveryBox">
+      <div id="deliveryBox"><p class="delivery-status" style="margin:0 0 8px;color:var(--muted,#999);font-size:12px">1–5 km: free delivery · 5–10 km: standard fee · Above 10 km: 10% off</p>
         <div class="delivery-actions">
           <button type="button" class="btn btn-sm btn-primary" id="pickOnMap">Pick on map</button>
           <button type="button" class="btn btn-sm btn-glass" id="calcDelivery">Calculate from address</button>
@@ -1802,8 +427,780 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 <script src="products.js"></script>
 <script src="delivery-pricing.js"></script>
-<script src="main.js"></script>
+<script>
+/* Index-only delivery pricing override: 1–5 km free; 5–10 km standard; >10 km 10% off. */
+(function (w) {
+  "use strict";
+  var RATE = 300, FREE_KM = 5, DISCOUNT_AFTER_KM = 10;
+  function ceilNaira(n) { return Math.ceil(n - 1e-9); }
+  w.NawajePricing = {
+    quote: function (km) {
+      if (typeof km !== "number" || !Number.isFinite(km) || km < 0) {
+        throw new TypeError("Distance must be a finite non-negative number.");
+      }
+      var normal = ceilNaira(km * RATE);
+      var discountPct = km > DISCOUNT_AFTER_KM ? 10 : 0;
+      var finalFee = km <= FREE_KM ? 0 :
+        (discountPct ? ceilNaira(normal * (1 - discountPct / 100)) : normal);
+      return {
+        km: Math.round(km * 100) / 100,
+        normal: normal,
+        discountPct: discountPct,
+        discount: normal - finalFee,
+        final: finalFee,
+        free: finalFee === 0
+      };
+    }
+  };
+})(window);
+</script>
+<script>
+/* ============================================================
+   NAWAJE PERFUMES — Main Application Logic
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  /* ---------- Helpers ---------- */
+  const $ = (sel, ctx) => (ctx || document).querySelector(sel);
+  const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+  const formatNaira = (n) => "₦" + Number(n).toLocaleString("en-NG");
+
+  /* ---------- State ---------- */
+  let cart = [];
+  try {
+    const saved = sessionStorage.getItem("nawaje_cart");
+    if (saved) cart = JSON.parse(saved);
+  } catch (e) { cart = []; }
+  // drop unknown products and invalid quantities left over from older sessions
+  cart = (Array.isArray(cart) ? cart : []).filter((i) =>
+    i && PRODUCTS.some((p) => p.id === i.id) && Number.isInteger(i.qty) && i.qty > 0);
+
+  const saveCart = () => {
+    try { sessionStorage.setItem("nawaje_cart", JSON.stringify(cart)); } catch (e) {}
+  };
+
+  /* ---------- Toast ---------- */
+  const toast = $("#toast");
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+  }
+
+  /* ---------- Product Card Template ---------- */
+  function productCard(p) {
+    return `
+      <article class="product-card reveal" data-id="${p.id}" data-category="${p.category}">
+        <div class="product-img-wrap">
+          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+          <img src="${p.image}" alt="${p.name} — Nawaje Perfumes" loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">${p.category}</span>
+          <h3 class="product-name">${p.name}</h3>
+          <p class="product-desc">${p.description}</p>
+          <p class="product-price"><span>${formatNaira(p.price)}</span></p>
+          <div class="product-actions">
+            <button class="btn btn-primary add-to-cart" data-id="${p.id}">Add to Cart</button>
+            <button class="btn btn-glass view-details" data-id="${p.id}">Details</button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  /* ---------- Render: Featured ---------- */
+  function renderFeatured() {
+    const grid = $("#featuredGrid");
+    const featured = PRODUCTS.filter((p) => p.featured).slice(0, 8);
+    grid.innerHTML = featured.map(productCard).join("");
+  }
+
+  /* ---------- Render: Shop + Filters ---------- */
+  let activeFilter = "all";
+
+  function renderFilters() {
+    const bar = $("#filterBar");
+    const cats = ["all", ...new Set(PRODUCTS.map((p) => p.category))];
+    bar.innerHTML = cats
+      .map(
+        (c) =>
+          `<button class="filter-btn ${c === activeFilter ? "active" : ""}" data-filter="${c}" role="tab" aria-selected="${c === activeFilter}">${c === "all" ? "All" : c}</button>`
+      )
+      .join("");
+  }
+
+  function renderShop() {
+    const grid = $("#shopGrid");
+    const items =
+      activeFilter === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === activeFilter);
+    grid.innerHTML = items.map(productCard).join("");
+    observeReveals();
+  }
+
+  /* ---------- Reveal on Scroll ---------- */
+  let observer;
+  function observeReveals() {
+    if (!("IntersectionObserver" in window)) {
+      $$(".reveal").forEach((el) => el.classList.add("visible"));
+      return;
+    }
+    if (!observer) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+    }
+    $$(".reveal:not(.visible)").forEach((el) => observer.observe(el));
+  }
+
+  /* ---------- Cart ---------- */
+  function cartCount() {
+    return cart.reduce((sum, item) => sum + item.qty, 0);
+  }
+
+  function cartSubtotal() {
+    return cart.reduce((sum, item) => {
+      const p = PRODUCTS.find((x) => x.id === item.id);
+      return p ? sum + p.price * item.qty : sum;
+    }, 0);
+  }
+
+  function updateBadge() {
+    $("#cartBadge").textContent = cartCount();
+  }
+
+  function addToCart(id, qty) {
+    const existing = cart.find((item) => item.id === id);
+    if (existing) existing.qty += qty || 1;
+    else cart.push({ id, qty: qty || 1 });
+    saveCart();
+    updateBadge();
+    renderCartItems();
+    const p = PRODUCTS.find((x) => x.id === id);
+    showToast(p ? `${p.name} added to cart` : "Added to cart");
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find((x) => x.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter((x) => x.id !== id);
+    saveCart();
+    updateBadge();
+    renderCartItems();
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter((x) => x.id !== id);
+    saveCart();
+    updateBadge();
+    renderCartItems();
+  }
+
+  function renderCartItems() {
+    const wrap = $("#cartItems");
+    if (cart.length === 0) {
+      wrap.innerHTML = `
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛍</div>
+          <p>Your cart is empty.<br>Browse the collection and add your favourites.</p>
+        </div>`;
+    } else {
+      wrap.innerHTML = cart
+        .map((item) => {
+          const p = PRODUCTS.find((x) => x.id === item.id);
+          if (!p) return "";
+          return `
+          <div class="cart-item">
+            <img class="cart-item-img" src="${p.image}" alt="${p.name}">
+            <div class="cart-item-info">
+              <p class="cart-item-name">${p.name}</p>
+              <p class="cart-item-price">${formatNaira(p.price)} × ${item.qty} = ${formatNaira(p.price * item.qty)}</p>
+              <div class="cart-qty">
+                <button data-cart-dec="${p.id}" aria-label="Decrease quantity">−</button>
+                <span>${item.qty}</span>
+                <button data-cart-inc="${p.id}" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <button class="cart-item-remove" data-cart-remove="${p.id}" aria-label="Remove ${p.name}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>`;
+        })
+        .join("");
+    }
+    renderTotals();
+  }
+
+
+  /* ---------- Delivery: worldwide OSM search + OSRM road routing; fee rules live in delivery-pricing.js ---------- */
+  let seq = 0, autoAddr = "";
+  const delivery = { mode: "delivery", fee: null, quote: false, km: null, q: null, lat: null, lng: null, place: "" };
+  const DISPATCH = { lat: SHOP.lat, lng: SHOP.lng };
+  const validCoordinates = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+
+  function withTimeout(url, ms) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    return fetch(url, { signal: ctrl.signal }).finally(() => clearTimeout(t));
+  }
+
+  async function geocode(address) {
+    const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(address);
+    const res = await withTimeout(url, 8000);
+    if (!res.ok) throw new Error("geocode");
+    const data = await res.json();
+    if (!data.length) return null;
+    return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon), place: data[0].display_name };
+  }
+
+  async function reverseGeocode(lat, lng) {
+    try {
+      const res = await withTimeout(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`, 8000);
+      const d = await res.json();
+      return d && d.display_name ? d.display_name : "";
+    } catch (e) { return ""; }
+  }
+
+  /* Real road distance only. Returns km, or null if routing is unavailable (never a straight-line guess). */
+  async function roadKm(from, to) {
+    try {
+      const url = `https://router.project-osrm.org/route/v1/driving/${from.lng},${from.lat};${to.lng},${to.lat}?overview=false`;
+      const d = await (await withTimeout(url, 12000)).json();
+      if (d.code === "Ok" && d.routes && d.routes[0]) return d.routes[0].distance / 1000;
+    } catch (e) { /* fall through */ }
+    return null;
+  }
+
+  function setStatus(msg, cls) {
+    const el = $("#deliveryStatus");
+    el.textContent = msg;
+    el.className = "delivery-status" + (cls ? " " + cls : "");
+  }
+
+  function clearQuote() { delivery.fee = null; delivery.quote = false; delivery.km = null; delivery.q = null; }
+
+  function resetDelivery() {
+    seq++; clearQuote(); delivery.lat = delivery.lng = null; delivery.place = "";
+    setStatus("", ""); renderTotals();
+  }
+
+  const feeText = (f) => (f === 0 ? "FREE" : formatNaira(f));
+
+  function applyDistance(km) {
+    const q = NawajePricing.quote(km);
+    delivery.q = q; delivery.km = q.km; delivery.fee = q.final; delivery.quote = false;
+    const lines = [`Road distance: ${q.km} km`, `Normal delivery fee: ${formatNaira(q.normal)}`];
+    if (q.discountPct && !q.free) lines.push(`Discount (${q.discountPct}%): −${formatNaira(q.discount)}`);
+    if (q.free) lines.push("Discount: 100% (free delivery)");
+    lines.push(`Delivery fee: ${feeText(q.final)}`);
+    if (delivery.place) lines.push(`Found: ${delivery.place}`);
+    setStatus(lines.join("\n"), "ok");
+    renderTotals();
+  }
+
+  async function measureTo(pt, my) {
+    setStatus("Measuring road distance…", "");
+    const km = await roadKm(DISPATCH, pt);
+    if (my !== seq) return; // a newer lookup or a reset superseded this one
+    if (km === null) {
+      clearQuote(); delivery.quote = true;
+      setStatus("We couldn't measure the road distance right now. You can still send your order — we'll confirm the delivery fee on WhatsApp.", "warn");
+      renderTotals();
+      return;
+    }
+    applyDistance(km);
+  }
+
+  /* Called by the map picker (delivery-map.js) and GPS. */
+  async function notNigeria(lat, lng) {
+    try {
+      const res = await withTimeout(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=3&addressdetails=1&lat=${lat}&lon=${lng}`, 4000);
+      const d = await res.json();
+      const cc = d && d.address && d.address.country_code;
+      return !!cc && cc !== "ng";
+    } catch (e) { return false; } // service down: fall back to the bounding box only
+  }
+
+  async function setPin(lat, lng, place) {
+    const my = ++seq;
+    if (!validCoordinates(lat, lng)) {
+      if (my !== seq) return;
+      resetDelivery();
+      setStatus("Invalid GPS coordinates. Please choose a valid location.", "err");
+      return;
+    }
+    if (my !== seq) return;
+    delivery.lat = lat; delivery.lng = lng; delivery.place = place || "";
+    const addr = $("#custAddress");
+    // refresh the address only if it is empty or still the text we filled in ourselves
+    if (place && (!addr.value.trim() || addr.value === autoAddr)) { addr.value = place; autoAddr = place; }
+    await measureTo({ lat, lng }, my);
+  }
+  window.NawajeDelivery = { setPin, dispatch: DISPATCH, getPin: () => (delivery.lat === null ? null : { lat: delivery.lat, lng: delivery.lng }) };
+
+  async function calculateDelivery() {
+    const address = $("#custAddress").value.trim();
+    if (!address) { setStatus("Type your delivery address, tap “Pick on map”, or use your location.", "err"); $("#custAddress").focus(); return; }
+    const btn = $("#calcDelivery");
+    const my = ++seq;
+    btn.disabled = true; setStatus("Finding your address…", "");
+    try {
+      const hit = await geocode(address);
+      if (my !== seq) return;
+      if (!hit) { setStatus("We couldn't find that address. Add the area, city and state, or tap “Pick on map” to place your pin.", "err"); return; }
+      await setPin(hit.lat, hit.lng, hit.place);
+    } catch (e) {
+      if (my !== seq) return;
+      clearQuote(); delivery.quote = true; renderTotals();
+      setStatus("The map service isn't reachable. You can still send your order — we'll confirm the delivery fee on WhatsApp.", "warn");
+    } finally { btn.disabled = false; }
+  }
+
+  function useMyLocation() {
+    if (!navigator.geolocation) { setStatus("Location isn't available on this device. Type your address or tap “Pick on map”.", "err"); return; }
+    const btn = $("#useLocation");
+    btn.disabled = true; setStatus("Getting your location…", "");
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      try {
+        const { latitude: lat, longitude: lng } = pos.coords;
+        const name = await reverseGeocode(lat, lng);
+        await setPin(lat, lng, name);
+      } catch (e) {
+        setStatus("Couldn't measure the distance. Type your address or tap “Pick on map”.", "err");
+      } finally { btn.disabled = false; }
+    }, () => {
+      btn.disabled = false;
+      setStatus("We couldn't get your GPS location — that's fine. Type your address or tap “Pick on map”. You can still order.", "warn");
+    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+  }
+
+  function deliveryLabel() {
+    if (delivery.mode === "pickup") return "Free (pickup)";
+    if (delivery.quote) return "Confirmed on WhatsApp";
+    if (delivery.fee === null) return "—";
+    return feeText(delivery.fee);
+  }
+
+  function renderTotals() {
+    const sub = cartSubtotal();
+    const fee = delivery.mode === "delivery" && delivery.fee ? delivery.fee : 0;
+    const pending = delivery.mode === "delivery" && (delivery.quote || delivery.fee === null);
+    $("#cartSubtotal").textContent = formatNaira(sub);
+    $("#cartDelivery").textContent = deliveryLabel();
+    $("#cartTotal").textContent = formatNaira(sub + fee) + (pending ? " + delivery" : "");
+  }
+
+  function setMode(mode) {
+    delivery.mode = mode;
+    $("#deliveryBox").hidden = mode === "pickup";
+    $("#pickupNote").hidden = mode !== "pickup";
+    renderTotals();
+  }
+
+  function initShopInfo() {
+    const addrText = SHOP.addressLines.join(", ");
+    const sa = $("#shopAddress"); if (sa) sa.innerHTML = SHOP.addressLines.join("<br>");
+    const sd = $("#shopDirections"); if (sd) sd.href = SHOP.mapsUrl;
+    const fr = $("#shopMapFrame");
+    if (fr) fr.src = "https://maps.google.com/maps?q=" + encodeURIComponent(SHOP.embedQuery) + "&z=16&output=embed";
+    const fa = $("#footerAddr"); if (fa) { fa.textContent = addrText; fa.href = SHOP.mapsUrl; }
+    $("#pickupAddr").textContent = addrText;
+    $("#pickupMap").href = SHOP.mapsUrl;
+  }
+
+  $("#calcDelivery").addEventListener("click", calculateDelivery);
+  $("#useLocation").addEventListener("click", useMyLocation);
+  $$('input[name="dm"]').forEach((r) => r.addEventListener("change", () => setMode(r.value)));
+  $("#custAddress").addEventListener("input", () => { autoAddr = ""; if (delivery.fee !== null || delivery.quote) resetDelivery(); });
+
+  /* ---------- Cart Drawer ---------- */
+  const cartDrawer = $("#cartDrawer");
+  const cartOverlay = $("#cartOverlay");
+
+  function openCart() {
+    renderCartItems();
+    cartDrawer.classList.add("open");
+    cartOverlay.classList.add("open");
+    cartDrawer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeCart() {
+    cartDrawer.classList.remove("open");
+    cartOverlay.classList.remove("open");
+    cartDrawer.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  /* ---------- WhatsApp Checkout ---------- */
+  function buildOrderMessage() {
+    const name = $("#custName").value.trim();
+    const phone = $("#custPhone").value.trim();
+    const address = $("#custAddress").value.trim();
+
+    let lines = ["Hello Nawaje Perfumes, I would like to place an order.", ""];
+    cart.forEach((item) => {
+      const p = PRODUCTS.find((x) => x.id === item.id);
+      if (!p) return;
+      lines.push(
+        `Product: ${p.name}`,
+        `Quantity: ${item.qty}`,
+        `Price: ${formatNaira(p.price)}`,
+        `Total: ${formatNaira(p.price * item.qty)}`,
+        "---"
+      );
+    });
+    const sub = cartSubtotal();
+    lines.push(`Subtotal: ${formatNaira(sub)}`);
+    if (delivery.mode === "pickup") {
+      lines.push("Delivery: Pickup at shop (free)", `Grand Total: ${formatNaira(sub)}`, "");
+    } else if (delivery.q) {
+      const q = delivery.q;
+      lines.push(`Delivery distance: ${q.km} km (road)`, `Normal delivery fee: ${formatNaira(q.normal)}`);
+      if (q.discountPct) lines.push(`Delivery discount: ${q.discountPct}% (−${formatNaira(q.discount)})`);
+      lines.push(`Delivery fee: ${feeText(q.final)}`, `Grand Total: ${formatNaira(sub + q.final)}`, "");
+    } else {
+      lines.push("Delivery fee: to be confirmed by Nawaje (distance not measured)", `Grand Total: ${formatNaira(sub)} + delivery`, "");
+    }
+    lines.push(`Customer name: ${name || "—"}`);
+    lines.push(`Phone: ${phone || "—"}`);
+    if (delivery.mode === "pickup") {
+      lines.push("Method: Pickup at shop");
+    } else {
+      lines.push(`Delivery address: ${address || "—"}`);
+      if (delivery.lat !== null) lines.push(`Map pin: https://www.google.com/maps?q=${delivery.lat.toFixed(6)},${delivery.lng.toFixed(6)}`);
+    }
+    lines.push("", "Thank you.");
+    return lines.join("\n");
+  }
+
+  function checkout(numberIndex) {
+    if (cart.length === 0) {
+      showToast("Your cart is empty");
+      return;
+    }
+    if (delivery.mode === "delivery" && delivery.fee === null) delivery.quote = true; // never block checkout
+    const num = CONTACT_NUMBERS[numberIndex];
+    if (!num) return;
+    const msg = buildOrderMessage();
+    const url = `https://wa.me/${num.wa}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank", "noopener");
+    showToast(`Opening WhatsApp — ${num.label}`);
+  }
+
+  /* ---------- Product Modal ---------- */
+  const modal = $("#productModal");
+  const modalOverlay = $("#modalOverlay");
+  const modalBody = $("#modalBody");
+
+  function openProductModal(id) {
+    const p = PRODUCTS.find((x) => x.id === id);
+    if (!p) return;
+    modalBody.innerHTML = `
+      <div class="modal-img-wrap">
+        <img src="${p.image}" alt="${p.name} — Nawaje Perfumes">
+      </div>
+      <div class="modal-info">
+        <span class="product-cat">${p.category}</span>
+        <h2>${p.name}</h2>
+        <p class="modal-price">${formatNaira(p.price)}</p>
+        <p class="modal-desc">${p.description}</p>
+        <div class="modal-actions">
+          <button class="btn btn-primary add-to-cart" data-id="${p.id}">Add to Cart</button>
+          <a class="btn btn-glass" href="https://wa.me/${CONTACT_NUMBERS[0].wa}?text=${encodeURIComponent(
+            `Hello Nawaje Perfumes, I would like to order:\n\nProduct: ${p.name}\nPrice: ${formatNaira(p.price)}\n\nThank you.`
+          )}" target="_blank" rel="noopener">Order on WhatsApp</a>
+        </div>
+      </div>`;
+    modal.classList.add("open");
+    modalOverlay.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeProductModal() {
+    modal.classList.remove("open");
+    modalOverlay.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  /* ---------- Navigation ---------- */
+  const nav = $("#nav");
+  const navToggle = $("#navToggle");
+  const navLinks = $("#navLinks");
+
+  navToggle.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    navToggle.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", open);
+  });
+
+  navLinks.addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      navLinks.classList.remove("open");
+      navToggle.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", window.scrollY > 40);
+  }, { passive: true });
+
+  /* Active nav link on scroll */
+  const sections = ["home", "shop", "about", "contact", "policies"];
+  window.addEventListener("scroll", () => {
+    const pos = window.scrollY + 140;
+    let current = "home";
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= pos) current = id;
+    });
+    $$(".nav-link").forEach((l) => {
+      l.classList.toggle("active", l.getAttribute("href") === "#" + current);
+    });
+  }, { passive: true });
+
+  /* ---------- Policy Tabs ---------- */
+  function setPolicyTab(key) {
+    $$(".policy-tab").forEach((t) => {
+      const active = t.dataset.policy === key;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", active);
+    });
+    $$(".policy-panel").forEach((p) => p.classList.remove("active"));
+    const panel = $("#policy-" + key);
+    if (panel) panel.classList.add("active");
+  }
+
+  $$(".policy-tab").forEach((tab) => {
+    tab.addEventListener("click", () => setPolicyTab(tab.dataset.policy));
+  });
+
+  $$("[data-policy-link]").forEach((link) => {
+    link.addEventListener("click", () => setPolicyTab(link.dataset.policyLink));
+  });
+
+  /* ---------- Global Click Delegation ---------- */
+  document.addEventListener("click", (e) => {
+    const addBtn = e.target.closest(".add-to-cart");
+    if (addBtn) {
+      addToCart(addBtn.dataset.id, 1);
+      return;
+    }
+
+    const viewBtn = e.target.closest(".view-details");
+    if (viewBtn) {
+      openProductModal(viewBtn.dataset.id);
+      return;
+    }
+
+    const filterBtn = e.target.closest(".filter-btn");
+    if (filterBtn) {
+      activeFilter = filterBtn.dataset.filter;
+      renderFilters();
+      renderShop();
+      return;
+    }
+
+    const inc = e.target.closest("[data-cart-inc]");
+    if (inc) { changeQty(inc.dataset.cartInc, 1); return; }
+
+    const dec = e.target.closest("[data-cart-dec]");
+    if (dec) { changeQty(dec.dataset.cartDec, -1); return; }
+
+    const rem = e.target.closest("[data-cart-remove]");
+    if (rem) { removeFromCart(rem.dataset.cartRemove); return; }
+  });
+
+  /* ---------- Cart open/close ---------- */
+  $(".nav-cart-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    openCart();
+  });
+  $("#cartClose").addEventListener("click", closeCart);
+  cartOverlay.addEventListener("click", closeCart);
+
+  /* ---------- Modal close ---------- */
+  $("#modalClose").addEventListener("click", closeProductModal);
+  modalOverlay.addEventListener("click", closeProductModal);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeCart(); closeProductModal(); }
+  });
+
+  /* ---------- Checkout buttons ---------- */
+  $("#checkoutBtn1").addEventListener("click", () => checkout(0));
+  $("#checkoutBtn2").addEventListener("click", () => checkout(1));
+
+  /* ---------- Init ---------- */
+  $("#year").textContent = new Date().getFullYear();
+  initShopInfo();
+  renderFeatured();
+  renderFilters();
+  renderShop();
+  updateBadge();
+  renderCartItems();
+  observeReveals();
+})();
+
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="delivery-map.js"></script>
+<script>
+/* Nawaje map picker: search worldwide or drag the pin. GPS is optional. */
+(function () {
+  "use strict";
+  var ND = window.NawajeDelivery, openBtn = document.getElementById("pickOnMap");
+  if (!openBtn) return;
+  if (!ND || !window.L) { openBtn.hidden = true; return; } // map library blocked: manual address still works
+  var css = ".mp{position:fixed;inset:0;z-index:99999;background:#0a0a0a;display:none;flex-direction:column;color:#fff}.mp.open{display:flex}" +
+    ".mp-top{display:flex;gap:8px;padding:10px;align-items:center}.mp-top input{flex:1;min-width:0;padding:11px;border-radius:8px;border:1px solid #c9a24b;background:#151515;color:#fff;font-size:16px}" +
+    ".mp-top button,.mp-foot button{padding:11px 14px;border-radius:8px;border:0;font-weight:600;cursor:pointer;background:#c9a24b;color:#000}.mp-top .mp-x{background:#222;color:#fff}" +
+    ".mp-res{max-height:30vh;overflow:auto}.mp-res button{display:block;width:100%;text-align:left;background:#151515;color:#fff;border-bottom:1px solid #2a2a2a;border-radius:0;font-weight:400}" +
+    "#mpMap{flex:1;min-height:200px}.mp-foot{padding:10px;display:flex;flex-direction:column;gap:8px}.mp-lbl{font-size:.85rem;color:#ccc;min-height:2.4em}" +
+    ".mp-pin{width:22px;height:22px;border-radius:50%;background:#c9a24b;border:3px solid #fff;box-shadow:0 0 0 2px #000}.mp-shop{background:#fff;border-color:#000}";
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  var el = document.createElement("div"); el.className = "mp"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Choose delivery location");
+  el.innerHTML = '<div class="mp-top"><input id="mpQ" type="search" placeholder="Search any address, city or country"><button id="mpGo" type="button">Search</button><button class="mp-x" id="mpX" type="button" aria-label="Close map">✕</button></div>' +
+    '<div class="mp-res" id="mpRes"></div><div id="mpMap"></div><div class="mp-foot"><div class="mp-lbl" id="mpLbl">Tap the map or drag the pin to your exact delivery spot.</div>' +
+    '<button id="mpGps" type="button" style="background:#222;color:#fff">Use my GPS (optional)</button><button id="mpOk" type="button">Confirm this location</button></div>';
+  document.body.appendChild(el);
+  var $ = function (sel) { return document.querySelector(sel); }, map, pin, label = "", timer;
+  var NG = "https://nominatim.openstreetmap.org/";
+  function get(u) { var c = new AbortController(); var t = setTimeout(function () { c.abort(); }, 8000); return fetch(u, { signal: c.signal }).then(function (r) { return r.json(); }).finally(function () { clearTimeout(t); }); }
+  function icon(c) { return L.divIcon({ className: "", html: '<div class="mp-pin ' + c + '"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }); }
+  function move(ll, text) {
+    pin.setLatLng(ll); label = text || ""; $("#mpLbl").textContent = text || "Finding address…";
+    if (text) return; clearTimeout(timer);
+    timer = setTimeout(function () {
+      get(NG + "reverse?format=jsonv2&lat=" + ll.lat + "&lon=" + ll.lng).then(function (d) { label = d && d.display_name || ""; $("#mpLbl").textContent = label || "Pin placed. Address name unavailable — distance will still be measured."; }).catch(function () { $("#mpLbl").textContent = "Pin placed. Address name unavailable — distance will still be measured."; });
+    }, 700);
+  }
+  function init() {
+    if (map) return;
+    var p = ND.getPin(), start = p ? [p.lat, p.lng] : [9.08, 8.68];
+    map = L.map("mpMap").setView(start, p ? 15 : 6);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+    L.marker([ND.dispatch.lat, ND.dispatch.lng], { icon: icon("mp-shop"), interactive: false, title: "Nawaje dispatch" }).addTo(map);
+    pin = L.marker(start, { draggable: true, icon: icon("") }).addTo(map);
+    pin.on("dragend", function () { move(pin.getLatLng()); });
+    map.on("click", function (e) { move(e.latlng); });
+  }
+  function open() { el.classList.add("open"); init(); setTimeout(function () { map.invalidateSize(); }, 50); }
+  function close() { el.classList.remove("open"); }
+  function search() {
+    var q = $("#mpQ").value.trim(); if (!q) return; var res = $("#mpRes"); res.textContent = "Searching…";
+    get(NG + "search?format=jsonv2&limit=5&q=" + encodeURIComponent(q)).then(function (a) {
+      res.textContent = a.length ? "" : "No match. Try adding the city/state, or tap the map.";
+      a.forEach(function (r) { var b = document.createElement("button"); b.type = "button"; b.textContent = r.display_name;
+        b.onclick = function () { var ll = L.latLng(parseFloat(r.lat), parseFloat(r.lon)); map.setView(ll, 16); move(ll, r.display_name); res.textContent = ""; }; res.appendChild(b); });
+    }).catch(function () { res.textContent = "Search unavailable right now. Tap the map to place your pin instead."; });
+  }
+  openBtn.addEventListener("click", open);
+  $("#mpX").onclick = close; $("#mpGo").onclick = search;
+  $("#mpQ").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); search(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  $("#mpGps").onclick = function () {
+    if (!navigator.geolocation) { $("#mpLbl").textContent = "GPS isn't available. Search or tap the map instead."; return; }
+    $("#mpLbl").textContent = "Getting GPS…";
+    navigator.geolocation.getCurrentPosition(function (p) { var ll = L.latLng(p.coords.latitude, p.coords.longitude); map.setView(ll, 16); move(ll); },
+      function () { $("#mpLbl").textContent = "GPS unavailable — no problem. Search or tap the map instead."; }, { enableHighAccuracy: true, timeout: 10000 });
+  };
+  $("#mpOk").onclick = function () { var ll = pin.getLatLng(); close(); ND.setPin(ll.lat, ll.lng, label); };
+})();
+
+</script>
+
+<style>
+.nawaje-language{display:flex;align-items:center;gap:5px;margin-left:12px;flex-shrink:0}
+.nawaje-language button{border:1px solid rgba(201,168,106,.55);background:transparent;color:inherit;border-radius:999px;padding:7px 10px;font:600 11px/1 Inter,Arial,sans-serif;cursor:pointer;transition:.2s}
+.nawaje-language button[aria-pressed="true"]{background:#c9a86a;color:#111;border-color:#c9a86a}
+.nawaje-language button:focus-visible{outline:2px solid #c9a86a;outline-offset:3px}
+@media(max-width:760px){.nawaje-language{margin:10px 0 0;justify-content:center}.nav-inner{flex-wrap:wrap}}
+</style>
+<script>
+(function () {
+  "use strict";
+  var KEY = "nawaje_language";
+  var dictionaries = {
+    en: {},
+    ha: {
+      "Home":"Gida","Shop":"Kanti","About":"Game da mu","Contact":"Tuntuɓe mu","Policies":"Manufofi","Cart":"Kawo",
+      "Shop Now":"Yi Siyayya","Chat on WhatsApp":"Yi magana ta WhatsApp","Your Cart":"Karonka",
+      "Subtotal":"Jimilla","Delivery":"Isarwa","Total":"Jimilla duka","Your Name":"Sunanka",
+      "Full name":"Cikakken suna","Phone Number":"Lambar waya","Phone number":"Lambar waya",
+      "Delivery Address":"Adireshin isarwa","House no., street, area, city":"Lambar gida, titi, unguwa, birni",
+      "Pickup (free)":"Karɓa da kanka (kyauta)","Pick on map":"Zaɓi a taswira",
+      "Calculate from address":"Lissafa daga adireshi","Use my location":"Yi amfani da GPS dina",
+      "Choose how to send your order:":"Zaɓi yadda za a aika odarka:",
+      "Order via 07062359015":"Yi oda ta 07062359015","Order via 08035375525":"Yi oda ta 08035375525",
+      "Get In Touch":"Tuntuɓe mu","Get Directions":"Nemi hanya","Quick Links":"Hanyoyi masu sauri",
+      "Privacy Policy":"Manufar sirri","Terms of Service":"Sharuɗɗan amfani",
+      "Refund / Replacement Policy":"Manufar mayarwa ko sauyawa",
+      "Premium Attars · Nigeria":"Turaren Attar masu inganci",
+      "Handpicked":"Zaɓaɓɓu","Visit our shop":"Ziyarci shagonmu",
+      "Primary Line":"Lambar farko","Secondary Line":"Lambar biyu",
+      "FREE":"KYAUTA","Free (pickup)":"Kyauta (karɓa da kanka)"
+    }
+  };
+  function safeGet() {
+    try {
+      var value = localStorage.getItem(KEY);
+      if (value === "en" || value === "ha") return value;
+      localStorage.setItem(KEY, "en");
+    } catch (e) { /* Storage may be disabled; keep English default. */ }
+    return "en";
+  }
+  var originalText = new WeakMap();
+  function translateTextNode(node, lang) {
+    if (!node) return;
+    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+    var original = originalText.get(node);
+    if (!original || !original.trim()) return;
+    node.nodeValue = original;
+    var trimmed = original.trim();
+    var translated = dictionaries[lang][trimmed];
+    if (translated) node.nodeValue = original.replace(trimmed, translated);
+  }
+  function applyLanguage(lang) {
+    if (lang !== "en" && lang !== "ha") lang = "en";
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    document.documentElement.lang = lang === "ha" ? "ha" : "en";
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && !/^(SCRIPT|STYLE|NOSCRIPT)$/i.test(node.parentElement.tagName)) {
+        translateTextNode(node, lang);
+      }
+    }
+    document.querySelectorAll("[data-language]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-language") === lang ? "true" : "false");
+    });
+  }
+  function init() {
+    var lang = safeGet();
+    document.querySelectorAll("[data-language]").forEach(function (button) {
+      button.addEventListener("click", function () { applyLanguage(button.getAttribute("data-language")); });
+    });
+    applyLanguage(lang);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
 </body>
 </html>

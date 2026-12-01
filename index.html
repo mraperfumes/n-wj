@@ -426,12 +426,12 @@
 <script src="products.js"></script>
 <script src="delivery-pricing.js"></script>
 <script>
-/* Index-only delivery pricing: 1–5 km free; up to 6 km ₦1,000;
-   each additional started kilometre adds ₦260; >10 km gets 10% off. */
+/* Index-only delivery pricing: 1–5 km free; 6 km ₦500;
+   each additional started kilometre adds ₦100; >10 km gets 10% off. */
 (function (w) {
   "use strict";
-  var FREE_KM = 5, FIRST_PAID_KM = 6, FIRST_PAID_FEE = 1000;
-  var PER_EXTRA_KM = 260, DISCOUNT_AFTER_KM = 10;
+  var FREE_KM = 5, FIRST_PAID_KM = 6, FIRST_PAID_FEE = 500;
+  var PER_EXTRA_KM = 100, DISCOUNT_AFTER_KM = 10;
   function ceilNaira(n) { return Math.ceil(n - 1e-9); }
   w.NawajePricing = {
     quote: function (km) {

@@ -426,20 +426,23 @@
 <script src="products.js"></script>
 <script src="delivery-pricing.js"></script>
 <script>
-/* Index-only delivery pricing override: 1–5 km free; 5–10 km standard; >10 km 10% off. */
+/* Index-only delivery pricing: 1–5 km free; up to 6 km ₦1,000;
+   each additional started kilometre adds ₦260; >10 km gets 10% off. */
 (function (w) {
   "use strict";
-  var RATE = 300, FREE_KM = 5, DISCOUNT_AFTER_KM = 10;
+  var FREE_KM = 5, FIRST_PAID_KM = 6, FIRST_PAID_FEE = 1000;
+  var PER_EXTRA_KM = 260, DISCOUNT_AFTER_KM = 10;
   function ceilNaira(n) { return Math.ceil(n - 1e-9); }
   w.NawajePricing = {
     quote: function (km) {
       if (typeof km !== "number" || !Number.isFinite(km) || km < 0) {
         throw new TypeError("Distance must be a finite non-negative number.");
       }
-      var normal = ceilNaira(km * RATE);
+      var billableKm = Math.ceil(km - 1e-9);
+      var normal = km <= FREE_KM ? 0 :
+        FIRST_PAID_FEE + Math.max(0, billableKm - FIRST_PAID_KM) * PER_EXTRA_KM;
       var discountPct = km > DISCOUNT_AFTER_KM ? 10 : 0;
-      var finalFee = km <= FREE_KM ? 0 :
-        (discountPct ? ceilNaira(normal * (1 - discountPct / 100)) : normal);
+      var finalFee = discountPct ? ceilNaira(normal * 0.9) : normal;
       return {
         km: Math.round(km * 100) / 100,
         normal: normal,

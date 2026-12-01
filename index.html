@@ -17,7 +17,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 
 </head>
 <body>
@@ -140,8 +139,8 @@
         <div class="why-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
         </div>
-        <h3>Delivery Across Nigeria</h3>
-        <p>We deliver across Nigeria. Free within 5 km of our shop; beyond that the fee is calculated by road distance.</p>
+        <h3>Worldwide Delivery</h3>
+        <p>We support worldwide address lookup and GPS. Delivery availability and fees are confirmed based on the destination and available road routes.</p>
       </div>
       <div class="why-card glass reveal">
         <div class="why-icon">
@@ -383,7 +382,6 @@
 
       <div id="deliveryBox"><p class="delivery-status" style="margin:0 0 8px;color:var(--muted,#999);font-size:12px">1–5 km: free delivery · 5–10 km: standard fee · Above 10 km: 10% off</p>
         <div class="delivery-actions">
-          <button type="button" class="btn btn-sm btn-primary" id="pickOnMap">Pick on map</button>
           <button type="button" class="btn btn-sm btn-glass" id="calcDelivery">Calculate from address</button>
           <button type="button" class="btn btn-sm btn-glass" id="useLocation">Use my location</button>
         </div>
@@ -455,6 +453,7 @@
 })(window);
 </script>
 <script>
+
 /* ============================================================
    NAWAJE PERFUMES — Main Application Logic
    ============================================================ */
@@ -723,16 +722,7 @@
     applyDistance(km);
   }
 
-  /* Called by the map picker (delivery-map.js) and GPS. */
-  async function notNigeria(lat, lng) {
-    try {
-      const res = await withTimeout(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=3&addressdetails=1&lat=${lat}&lon=${lng}`, 4000);
-      const d = await res.json();
-      const cc = d && d.address && d.address.country_code;
-      return !!cc && cc !== "ng";
-    } catch (e) { return false; } // service down: fall back to the bounding box only
-  }
-
+  /* GPS and worldwide address geocoding. */
   async function setPin(lat, lng, place) {
     const my = ++seq;
     if (!validCoordinates(lat, lng)) {
@@ -752,14 +742,14 @@
 
   async function calculateDelivery() {
     const address = $("#custAddress").value.trim();
-    if (!address) { setStatus("Type your delivery address, tap “Pick on map”, or use your location.", "err"); $("#custAddress").focus(); return; }
+    if (!address) { setStatus("Enter your delivery address or use GPS.", "err"); $("#custAddress").focus(); return; }
     const btn = $("#calcDelivery");
     const my = ++seq;
     btn.disabled = true; setStatus("Finding your address…", "");
     try {
       const hit = await geocode(address);
       if (my !== seq) return;
-      if (!hit) { setStatus("We couldn't find that address. Add the area, city and state, or tap “Pick on map” to place your pin.", "err"); return; }
+      if (!hit) { setStatus("We couldn't find that address. Add the area, city, country and try again, or use GPS.", "err"); return; }
       await setPin(hit.lat, hit.lng, hit.place);
     } catch (e) {
       if (my !== seq) return;
@@ -769,7 +759,7 @@
   }
 
   function useMyLocation() {
-    if (!navigator.geolocation) { setStatus("Location isn't available on this device. Type your address or tap “Pick on map”.", "err"); return; }
+    if (!navigator.geolocation) { setStatus("Location isn't available on this device. Type your address instead.", "err"); return; }
     const btn = $("#useLocation");
     btn.disabled = true; setStatus("Getting your location…", "");
     navigator.geolocation.getCurrentPosition(async (pos) => {
@@ -778,11 +768,11 @@
         const name = await reverseGeocode(lat, lng);
         await setPin(lat, lng, name);
       } catch (e) {
-        setStatus("Couldn't measure the distance. Type your address or tap “Pick on map”.", "err");
+        setStatus("Couldn't measure the distance. Type your address instead.", "err");
       } finally { btn.disabled = false; }
     }, () => {
       btn.disabled = false;
-      setStatus("We couldn't get your GPS location — that's fine. Type your address or tap “Pick on map”. You can still order.", "warn");
+      setStatus("We couldn't get your GPS location — that's fine. Type your address instead. You can still order.", "warn");
     }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
   }
 
@@ -1058,7 +1048,7 @@
 })();
 
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
 <script>
 /* Nawaje map picker: search worldwide or drag the pin. GPS is optional. */
 (function () {
@@ -1125,82 +1115,233 @@
 </script>
 
 <style>
-.nawaje-language{display:flex;align-items:center;gap:5px;margin-left:12px;flex-shrink:0}
-.nawaje-language button{border:1px solid rgba(201,168,106,.55);background:transparent;color:inherit;border-radius:999px;padding:7px 10px;font:600 11px/1 Inter,Arial,sans-serif;cursor:pointer;transition:.2s}
+/* Language-first welcome screen */
+.nawaje-language{display:flex;align-items:center;gap:6px;margin-left:12px;flex-shrink:0}
+.nawaje-language button{border:1px solid rgba(201,168,106,.45);background:rgba(255,255,255,.04);color:inherit;border-radius:999px;padding:8px 12px;font:600 11px/1 Inter,Arial,sans-serif;cursor:pointer;transition:all .2s}
 .nawaje-language button[aria-pressed="true"]{background:#c9a86a;color:#111;border-color:#c9a86a}
-.nawaje-language button:focus-visible{outline:2px solid #c9a86a;outline-offset:3px}
-@media(max-width:760px){.nawaje-language{margin:10px 0 0;justify-content:center}.nav-inner{flex-wrap:wrap}}
+.nawaje-welcome{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,5,5,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.nawaje-welcome.open{display:flex}
+.nawaje-welcome-card{width:min(680px,100%);padding:clamp(28px,6vw,58px);border:1px solid rgba(201,168,106,.35);border-radius:30px;background:linear-gradient(145deg,rgba(35,31,24,.98),rgba(12,12,12,.98));box-shadow:0 30px 100px rgba(0,0,0,.55);text-align:center}
+.nawaje-welcome-mark{width:66px;height:66px;display:grid;place-items:center;margin:0 auto 22px;border-radius:22px;background:linear-gradient(135deg,#e4c98e,#a77b3b);color:#111;font:700 38px Georgia,serif}
+.nawaje-welcome-card h2{margin:0 0 10px;color:#f7f1e6;font:600 clamp(27px,5vw,42px)/1.15 'Playfair Display',Georgia,serif}
+.nawaje-welcome-card p{margin:0 auto 30px;max-width:440px;color:#bcb4a7;font:400 15px/1.7 Inter,Arial,sans-serif}
+.nawaje-language-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nawaje-language-choice{min-height:112px;border:1px solid rgba(201,168,106,.35);border-radius:18px;background:rgba(255,255,255,.045);color:#f8f4ec;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.nawaje-language-choice:hover,.nawaje-language-choice:focus-visible{transform:translateY(-3px);border-color:#d6b675;background:rgba(201,168,106,.13);outline:none}
+.nawaje-language-choice strong{display:block;font:600 22px Inter,Arial,sans-serif}
+.nawaje-language-choice span{display:block;margin-top:7px;color:#bcb4a7;font:400 13px Inter,Arial,sans-serif}
+@media(max-width:480px){.nawaje-language-choices{grid-template-columns:1fr}.nawaje-language-choice{min-height:88px}}
+/* Cart: keep checkout and last button reachable on short screens */
+.cart-drawer{height:100vh;height:100dvh;min-height:0;overflow:hidden;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+.cart-head{flex:0 0 auto}
+.cart-items{flex:1 1 auto;min-height:64px;overflow-y:auto;overscroll-behavior:contain}
+.cart-foot{flex:0 1 auto;min-height:0;max-height:72dvh;overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+.cart-checkout-info{gap:7px}
+.cart-checkout-info input,.cart-checkout-info textarea{min-height:43px}
+.cart-checkout-btns{padding-bottom:4px}
+@media(max-height:720px){.cart-head{padding:13px 18px}.cart-items{padding:10px 18px}.cart-foot{max-height:78dvh;padding:12px 18px 18px}.cart-checkout-info{gap:5px}.cart-checkout-info input,.cart-checkout-info textarea{padding:9px 12px;min-height:38px}}
+/* Contemporary controls */
+.btn,button.filter-btn,.cart-qty button,.cart-item-remove,.cart-close,.dm-opt{
+  -webkit-tap-highlight-color:transparent
+}
+.btn{border-radius:14px!important;padding:13px 22px!important;font:600 13px/1.2 Inter,Arial,sans-serif!important;letter-spacing:.015em!important;box-shadow:none!important;transition:transform .18s ease,background .18s ease,border-color .18s ease!important}
+.btn-primary{background:linear-gradient(135deg,#e2c58b,#bd9657)!important;color:#17130d!important;border:1px solid rgba(255,255,255,.12)!important}
+.btn-primary:hover{background:linear-gradient(135deg,#f0d9a7,#c9a36a)!important;transform:translateY(-2px)}
+.btn-glass{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.14)!important;color:#f5f1e9!important}
+.btn-glass:hover{background:rgba(255,255,255,.11)!important;transform:translateY(-2px)}
+.btn-sm{padding:11px 15px!important;font-size:12px!important}
+.btn:focus-visible,button:focus-visible{outline:2px solid #d9b875;outline-offset:3px}
+.cart-checkout-btns .btn{min-height:48px}
+.filter-btn{border-radius:12px!important}
+.cart-qty button{border-radius:9px!important;width:32px!important;height:32px!important;background:rgba(201,168,106,.12)!important;border:1px solid rgba(201,168,106,.28)!important}
 </style>
+<div class="nawaje-welcome" id="nawajeWelcome" role="dialog" aria-modal="true" aria-labelledby="nawajeWelcomeTitle">
+ <div class="nawaje-welcome-card">
+  <div class="nawaje-welcome-mark">N</div>
+  <h2 id="nawajeWelcomeTitle">Welcome to Nawaje Perfumes</h2>
+  <p id="nawajeWelcomeText">Choose your preferred language to continue. You can change it anytime.</p>
+  <div class="nawaje-language-choices">
+   <button class="nawaje-language-choice" type="button" data-welcome-language="en"><strong>English</strong><span>Continue in English</span></button>
+   <button class="nawaje-language-choice" type="button" data-welcome-language="ha"><strong>Hausa</strong><span>Ci gaba da Hausa</span></button>
+  </div>
+ </div>
+</div>
 <script>
-(function () {
-  "use strict";
-  var KEY = "nawaje_language";
-  var dictionaries = {
-    en: {},
-    ha: {
-      "Home":"Gida","Shop":"Kanti","About":"Game da mu","Contact":"Tuntuɓe mu","Policies":"Manufofi","Cart":"Kawo",
-      "Shop Now":"Yi Siyayya","Chat on WhatsApp":"Yi magana ta WhatsApp","Your Cart":"Karonka",
-      "Subtotal":"Jimilla","Delivery":"Isarwa","Total":"Jimilla duka","Your Name":"Sunanka",
-      "Full name":"Cikakken suna","Phone Number":"Lambar waya","Phone number":"Lambar waya",
-      "Delivery Address":"Adireshin isarwa","House no., street, area, city":"Lambar gida, titi, unguwa, birni",
-      "Pickup (free)":"Karɓa da kanka (kyauta)","Pick on map":"Zaɓi a taswira",
-      "Calculate from address":"Lissafa daga adireshi","Use my location":"Yi amfani da GPS dina",
-      "Choose how to send your order:":"Zaɓi yadda za a aika odarka:",
-      "Order via 07062359015":"Yi oda ta 07062359015","Order via 08035375525":"Yi oda ta 08035375525",
-      "Get In Touch":"Tuntuɓe mu","Get Directions":"Nemi hanya","Quick Links":"Hanyoyi masu sauri",
-      "Privacy Policy":"Manufar sirri","Terms of Service":"Sharuɗɗan amfani",
-      "Refund / Replacement Policy":"Manufar mayarwa ko sauyawa",
-      "Premium Attars · Nigeria":"Turaren Attar masu inganci",
-      "Handpicked":"Zaɓaɓɓu","Visit our shop":"Ziyarci shagonmu",
-      "Primary Line":"Lambar farko","Secondary Line":"Lambar biyu",
-      "FREE":"KYAUTA","Free (pickup)":"Kyauta (karɓa da kanka)"
+(function(){
+"use strict";
+var KEY="nawaje_language", current="en";
+var dict={
+"Home":"Gida","Shop":"Shago","About":"Game da mu","Contact":"Tuntuɓe mu","Policies":"Manufofi","Cart":"Kawo",
+"Premium Attars · Nigeria":"Turaren Attar masu inganci · Najeriya",
+"Luxury in every drop. Long-lasting concentrated fragrance oils crafted for those who refuse to be forgotten.":"Alfarma a cikin kowane digo. Turaren mai masu ƙamshi mai ɗorewa, waɗanda aka ƙera domin a riƙa tunawa da kai.",
+"Shop Now":"Yi Siyayya yanzu","Chat on WhatsApp":"Yi magana ta WhatsApp","Handpicked":"Zaɓaɓɓu","Featured":"Na musamman","Collection":"Tarin kayayyaki",
+"Our most loved fragrances, chosen by customers across Nigeria.":"Turaren da abokan ciniki suka fi so a faɗin Najeriya.",
+"The Collection":"Tarin kayayyaki","All Fragrances":"Dukkan turare","Every scent tells a story. Find yours.":"Kowane ƙamshi yana da nasa labari. Nemo naka.",
+"All":"Duka","The Nawaje Standard":"Matsayin Nawaje","Why Choose":"Me ya sa za ka zaɓi","Long-Lasting Scents":"Turare masu ɗorewa",
+"Concentrated perfume oils that stay with you from morning to midnight.":"Man turare masu ƙarfi da ke daɗewa daga safe har tsakar dare.",
+"100% Original":"Na asali 100%","Authentic fragrances sourced directly from trusted manufacturers.":"Ingantattun turare daga masana'antun da ake amincewa da su kai tsaye.",
+"Worldwide Delivery":"Isarwa a faɗin Najeriya","We support worldwide address lookup and GPS. Delivery availability and fees are confirmed based on the destination and available road routes.":"Muna kai kaya a faɗin Najeriya. Isarwa kyauta ne tsakanin kilomita 1 zuwa 5 daga shagonmu; daga nan ana lissafa kuɗin bisa nisan hanya.",
+"Easy WhatsApp Ordering":"Yin oda cikin sauƙi ta WhatsApp","No complicated checkout. Order in seconds directly on WhatsApp.":"Babu wahalar yin oda. Yi oda cikin daƙiƙu kai tsaye ta WhatsApp.",
+"Simple & Seamless":"Mai sauƙi kuma babu wahala","How to":"Yadda ake","Order":"Yin oda","Browse & Select":"Duba kayayyaki ka zaɓa","Explore our collection and add your favourite fragrances to the cart.":"Duba tarin kayayyakinmu sannan ka saka turaren da kake so a cikin keken kaya.",
+"Review Your Order":"Duba odarka","Check your cart, adjust quantities and confirm your total.":"Duba keken kayanka, gyara adadi sannan ka tabbatar da jimillar kuɗi.",
+"Checkout on WhatsApp":"Kammala oda ta WhatsApp","Your order details are sent to us on WhatsApp instantly. We confirm and deliver.":"Za a aika mana da bayanan odarka ta WhatsApp nan take. Za mu tabbatar sannan mu kawo maka.",
+"Get In Touch":"Tuntuɓe mu","Have a question about a fragrance, availability or delivery? Reach out — we respond fast.":"Kana da tambaya game da turare, samuwarsa ko isarwa? Tuntuɓe mu — muna amsawa da sauri.",
+"Primary Line":"Lambar farko","Secondary Line":"Lambar biyu","WhatsApp":"WhatsApp","Call Now":"Kira yanzu","Visit our shop":"Ziyarci shagonmu","Get Directions":"Nemi hanya","Follow us":"Bi mu",
+"Transparency First":"Bayyananniyar mu'amala","Our":"Namu","Terms of Service":"Sharuɗɗan amfani","Privacy Policy":"Manufar sirri","Refund / Replacement":"Mayarwa / Sauyawa",
+"Customers must provide accurate contact and delivery information when placing an order.":"Dole ne kwastomomi su bayar da sahihan bayanan tuntuɓa da adireshin isarwa yayin yin oda.",
+"Product availability may change at any time. We will confirm availability on WhatsApp before payment.":"Samuwar kaya na iya canzawa a kowane lokaci. Za mu tabbatar da samuwar kaya ta WhatsApp kafin biyan kuɗi.",
+"Prices displayed on this website are subject to change without prior notice.":"Farashin da aka nuna a wannan shafin na iya canzawa ba tare da sanarwa ta gaba ba.",
+"All orders are confirmed and finalised through WhatsApp communication.":"Ana tabbatarwa da kammala dukkan oda ta hanyar sadarwar WhatsApp.",
+"Customers are advised to inspect their order at the point of delivery.":"Ana shawartar kwastomomi su duba kayansu lokacin da aka kawo musu.",
+"By placing an order, customers agree to the stated refund and replacement policy.":"Ta hanyar yin oda, kwastomomi sun amince da dokar mayarwa da sauya kaya da aka bayyana.",
+"Nawaje Perfumes is not responsible for delays, failed deliveries or losses arising from incorrect information supplied by the customer.":"Nawaje Perfumes ba ta da alhakin jinkiri, rashin nasarar isarwa ko asarar da ta samo asali daga bayanan da kwastoma ya bayar ba daidai ba.",
+"When you place an order with Nawaje Perfumes, we may process information that you voluntarily provide, including:":"Lokacin da ka yi oda a Nawaje Perfumes, muna iya sarrafa bayanan da ka bayar da kanka, ciki har da:",
+"Your name":"Sunanka","Phone number":"Lambar waya","Delivery address":"Adireshin isarwa","Order information (products, quantities, prices)":"Bayanan oda (kaya, adadi, farashi)",
+"This information is used solely to:":"Ana amfani da waɗannan bayanai ne kawai domin:","Process and confirm your orders":"Gudanarwa da tabbatar da odarka","Communicate with you about your purchase":"Sadarwa da kai game da abin da ka saya","Coordinate delivery of your products":"Shirya isar da kayanka","Provide customer support when needed":"Ba da taimakon kwastoma idan ana buƙata",
+"We do not sell your personal information. Your details are handled with care and used only for the purposes described above.":"Ba ma sayar da bayananka na sirri. Ana kula da bayananka sosai kuma ana amfani da su ne kawai saboda dalilan da aka bayyana a sama.",
+"Refund / Replacement Policy":"Dokar mayarwa / sauya kaya","Please note: No monetary refunds are provided after payment.":"Lura: Ba a mayar da kuɗi bayan an biya.",
+"However, customers may request a product change or replacement under the following conditions:":"Sai dai kwastomomi na iya neman sauya kaya bisa waɗannan sharuɗɗa:",
+"The product must be brought back within":"Dole ne a dawo da kayan cikin","of payment.":"bayan biyan kuɗi.",
+"Customers should contact Nawaje Perfumes":"Ya kamata kwastomomi su tuntuɓi Nawaje Perfumes","before":"kafin","returning any product.":"su dawo da kowane kaya.",
+"The returned product must meet our stated return conditions.":"Dole ne kayan da aka dawo da su su cika sharuɗɗan mayarwa da muka bayyana.",
+"Additional return conditions regarding product condition, packaging, proof of purchase, or delivery/return costs may apply and will be communicated by Nawaje Perfumes.":"Ana iya samun ƙarin sharuɗɗa game da yanayin kaya, marufi, shaidar saye ko kuɗin isarwa/mayarwa; Nawaje Perfumes za ta sanar da kai.",
+"Premium concentrated fragrance oils and luxury attars, delivered across Nigeria. Smell luxury, feel different.":"Man turare masu ƙarfi da attar na alfarma, ana kai su a faɗin Najeriya. Ka ji daɗin ƙamshi na musamman.",
+"Quick Links":"Hanyoyi masu sauri","Call: 07062359015":"Kira: 07062359015","Call: 08035375525":"Kira: 08035375525",
+"Nawaje Perfumes. All rights reserved.":"Nawaje Perfumes. An kiyaye dukkan haƙƙoƙi.",
+"Your Cart":"Keken kayanka","Subtotal":"Jimilla ta farko","Delivery":"Isarwa","Total":"Jimilla","Your Name":"Sunanka","Full name":"Cikakken suna","Phone Number":"Lambar waya",
+"Delivery Address":"Adireshin isarwa","Phone number":"Lambar waya","House no., street, area, city":"Lambar gida, titi, unguwa, birni",
+"Pickup (free)":"Karɓa da kanka (kyauta)","1–5 km: free delivery · 5–10 km: standard fee · Above 10 km: 10% off":"Kilomita 1–5: isarwa kyauta · 5–10 km: kuɗin yau da kullum · Sama da 10 km: rangwame 10%",
+"Calculate from address":"Lissafa daga adireshi","Use my location":"Yi amfani da wurina","Pick up at our shop:":"Karɓi kaya a shagonmu:","Get directions":"Nemi hanya",
+"Choose how to send your order:":"Zaɓi yadda za a aika odarka:","Order via 07062359015":"Yi oda ta 07062359015","Order via 08035375525":"Yi oda ta 08035375525",
+"Your cart is empty.":"Keken kayanka babu komai.","Browse the collection and add your favourites.":"Duba kayayyaki ka saka waɗanda kake so.",
+"Add to Cart":"Saka a keken kaya","Details":"Cikakkun bayanai","Bestseller":"Mafi shahara","Popular":"Shahararre","Premium":"Na alfarma","Luxury":"Alfarma",
+"Decrease quantity":"Rage adadi","Increase quantity":"Ƙara adadi","Remove":"Cire","Road distance:":"Nisan hanya:","Normal delivery fee:":"Kuɗin isarwa na asali:","Discount":"Rangwame","Delivery fee:":"Kuɗin isarwa:","Found:":"An samo:","FREE":"KYAUTA",
+"Measuring road distance…":"Ana auna nisan hanya…","Finding your address…":"Ana nemo adireshinka…","We couldn't measure the road distance right now. You can still send your order — we'll confirm the delivery fee on WhatsApp.":"Ba mu iya auna nisan hanya yanzu ba. Za ka iya aika odarka; za mu tabbatar da kuɗin isarwa ta WhatsApp.",
+"Type your delivery address, or use your location.":"Shigar da adireshin isarwa ko amfani da wurinka.","We couldn't find that address. Add the area, city and state.":"Ba mu sami wannan adireshin ba. Ƙara unguwa, birni da jiha.",
+"Added to cart":"An saka a keken kaya","Added":"An saka","All":"Duka","Surrati":"Surrati","Naseem":"Naseem"
+};
+var extraTranslations={"Discount: 100% (free delivery)":"Rangwame: 100% (isarwa kyauta)","We couldn't measure the road distance right now. You can still send your order — we'll confirm the delivery fee on WhatsApp.":"Ba mu iya auna nisan hanya yanzu ba. Za ka iya aika odarka; za mu tabbatar da kuɗin isarwa ta WhatsApp.","Invalid GPS coordinates. Please choose a valid location.":"Bayanan GPS ba daidai ba ne. Da fatan zaɓi sahihin wuri.","Enter your delivery address or use GPS.":"Shigar da adireshin isarwa ko amfani da GPS.","Finding your address…":"Ana nemo adireshinka…","We couldn't find that address. Add the area, city and country, or try another address.":"Ba mu sami wannan adireshin ba. Ƙara unguwa, birni da ƙasa, ko gwada wani adireshi.","The map service isn't reachable. You can still send your order — we'll confirm the delivery fee on WhatsApp.":"Ba a iya haɗuwa da sabis ɗin taswira yanzu. Za ka iya aika odarka; za mu tabbatar da kuɗin isarwa ta WhatsApp.","Location isn't available on this device. Type your address instead.":"Ba a samun sabis ɗin wuri a wannan na'ura. Shigar da adireshinka.","Getting your location…":"Ana gano wurinka…","Couldn't measure the distance. Type your address instead.":"Ba a iya auna nisan ba. Shigar da adireshinka.","We couldn't get your GPS location — that's fine. Type your address instead. You can still order.":"Ba mu iya gano wurinka ta GPS ba. Shigar da adireshinka; har yanzu za ka iya yin oda.","Free (pickup)":"Kyauta (karɓa da kanka)","Confirmed on WhatsApp":"An tabbatar ta WhatsApp","Delivery: Pickup at shop (free)":"Isarwa: Karɓa a shago (kyauta)","Delivery fee: to be confirmed by Nawaje (distance not measured)":"Kuɗin isarwa: Nawaje za ta tabbatar (ba a auna nisa ba)","Method: Pickup at shop":"Hanya: Karɓa a shago","Thank you.":"Mun gode.","Your cart is empty":"Keken kayanka babu komai","Browse the collection and add your favourites.":"Duba tarin kayayyaki ka saka waɗanda kake so.","Road distance:":"Nisan hanya:","Normal delivery fee:":"Kuɗin isarwa na yau da kullum:","Delivery fee:":"Kuɗin isarwa:","FREE":"KYAUTA"};
+var productDescriptions={"A rich, long-lasting concentrated perfume oil from Surrati Perfumes Factory, Makkah. Deep, elegant and unmistakably premium.":"Man turare mai ƙarfi da ɗorewa daga Surrati Perfumes Factory, Makkah. Mai zurfi, ƙayatarwa kuma na musamman.",
+"A timeless fragrance of tradition. Premium concentrated oil with a bold, sophisticated character.":"Turare mai ɗauke da al'adar gargajiya. Man turare mai ƙarfi na musamman, mai ƙamshi mai ƙarfi da salo.",
+"Bold. Rich. Masculine. A scent of true character — premium leather notes in concentrated oil form.":"Mai ƙarfi, mai armashi kuma na maza. Ƙamshi mai nuna halayya ta musamman, tare da ƙamshin fata mai inganci.",
+"A timeless fragrance of elegance. Rich scent with a lasting impression, crafted by Surrati.":"Turare mai nuna ƙayatarwa ta musamman. Ƙamshi mai ƙarfi da tasiri mai ɗorewa, wanda Surrati ta ƙera.",
+"An exclusive luxury eau de parfum presented in a stunning gift-ready box. The pinnacle of sophistication.":"Turaren eau de parfum na alfarma na musamman, cikin kyakkyawan akwati da ya dace da kyauta. Kololuwar ƙayatarwa.",
+"A majestic blue eau de parfum in an ornate collector's bottle. Pure luxury in every detail.":"Turaren eau de parfum mai launin shuɗi mai kyau, cikin kwalbar tarawa mai ado. Alfarma a kowane ɓangare.",
+"Luxury attar for every moment. Soft, floral and alcohol-free concentrated perfume oil.":"Attar na alfarma don kowane lokaci. Mai laushi, mai ƙamshin furanni kuma man turare ne marar barasa.",
+"A premium quality concentrated perfume oil with a warm, refined character. Long lasting fragrance.":"Man turare mai ƙarfi kuma mai inganci, mai ɗumi da salo na musamman. Ƙamshinsa yana daɗewa.",
+"Gentle, elegant and unforgettable. A luxury attar crafted for everyday sophistication.":"Mai laushi, ƙayatarwa kuma ba a mantawa da shi. Attar na alfarma da aka ƙera don kyawun yau da kullum.",
+"Fresh and invigorating concentrated perfume oil. A clean, oceanic scent that lasts all day.":"Man turare mai sabo da ƙarfafa rai. Ƙamshi mai tsabta irin na teku wanda ke daɗewa duk yini.",
+"Sweet, playful and addictive. A delightful concentrated perfume oil with a sugary warmth.":"Mai zaƙi, mai daɗi kuma mai jan hankali. Man turare mai ƙamshi mai daɗi da ɗumin zaƙi.",
+"Long lasting, rich fragrance with no alcohol. A golden touch of Arabian luxury.":"Ƙamshi mai ƙarfi kuma mai ɗorewa, ba shi da barasa. Taɓawar alfarma ta Larabawa mai launin zinariya.",
+"Luxury attar with a soft, floral elegance. Pure scent, lasting impression.":"Attar na alfarma mai laushi da ƙamshin furanni. Ƙamshi tsantsa mai tasiri na dogon lokaci.",
+"A crisp, refreshing concentrated perfume oil. Cool, clean and effortlessly premium.":"Man turare mai sanyaya rai da sabo. Mai tsabta, sanyaye kuma na musamman.",
+"A delicious blend of rich chocolate and warm musk. Irresistibly smooth and long lasting.":"Haɗin cakulan mai ƙarfi da musk mai ɗumi. Mai santsi, mai daɗi kuma ƙamshinsa yana daɗewa.",
+"100% natural attar. Pure white musk — clean, soft and deeply comforting.":"Attar na halitta 100%. Farin musk tsantsa — mai tsabta, laushi kuma mai sanyaya zuciya.",
+"Soft, feminine, unforgettable. A luxurious pink fragrance free from alcohol.":"Mai laushi, na mata kuma ba a mantawa da shi. Turare mai ruwan hoda na alfarma, marar barasa.",
+"A rich, smoky oud fragrance with Turkish character. Deep, warm and commanding.":"Turaren oud mai ƙamshi mai hayaƙi da salon Turkiyya. Mai zurfi, ɗumi kuma mai ƙarfi.",
+"Concentrated perfume oil with a distinctive, elegant scent profile. Premium quality.":"Man turare mai ƙarfi da ƙamshi na musamman mai ƙayatarwa. Inganci na musamman.",
+"A fruity scent that leaves a lasting impression. Fresh, vibrant and full of life.":"Ƙamshi mai ɗanɗanon 'ya'yan itatuwa wanda ke barin tasiri mai ɗorewa. Sabo, mai kuzari kuma cike da armashi.",
+"A classic scent for modern men. Eau de parfum with timeless masculine appeal.":"Turare na gargajiya ga mazajen zamani. Eau de parfum mai salo na maza wanda ba ya gushewa.",
+"Inspired by the iconic Rouge 540. A luxurious, warm and radiant concentrated perfume oil.":"An samo wahayi daga shahararren Rouge 540. Man turare mai ƙarfi na alfarma, mai ɗumi da haske.",
+"Luxury attar for every moment. Bright, floral and beautifully long lasting.":"Attar na alfarma don kowane lokaci. Mai haske, mai ƙamshin furanni kuma mai ɗorewa sosai.",
+"A regal oud fragrance fit for royalty. Deep, warm and powerfully elegant.":"Turaren oud na sarauta wanda ya dace da masu mulki. Mai zurfi, ɗumi kuma mai ƙayatarwa sosai.",
+"6ml alcohol-free attar roll-on inspired by Rouge 540. Warm, luminous and long lasting.":"Attar roll-on 6ml marar barasa, wanda aka samo wahayi daga Rouge 540. Mai ɗumi, haske kuma mai ɗorewa.",
+"6ml alcohol-free attar roll-on. Deep, bold and regal — made for lasting presence.":"Attar roll-on 6ml marar barasa. Mai zurfi, ƙarfi da martaba — an ƙera shi don ƙamshi mai ɗorewa.",
+"6ml alcohol-free attar roll-on. A smooth, classic masculine scent that lasts.":"Attar roll-on 6ml marar barasa. Ƙamshi mai santsi na maza, na gargajiya kuma mai ɗorewa.",
+"Al-Nuaim 0% alcohol perfume oil roll-on, 6ml. Rich oud-style warmth in a pocket-size bottle.":"Man turare roll-on na Al-Nuaim 6ml, marar barasa. Ƙamshin oud mai ɗumi a ƙaramin kwalba.",
+"6ml alcohol-free attar roll-on. Fresh, cool and clean for everyday wear.":"Attar roll-on 6ml marar barasa. Sabo, sanyaye kuma mai tsabta don amfani kullum.",
+"6ml alcohol-free attar roll-on. Energetic and fresh — perfect for an active day.":"Attar roll-on 6ml marar barasa. Mai kuzari da sabo — ya dace da rana mai aiki.",
+"Original 6ml alcohol-free attar roll-on with warm sandalwood and soft floral notes.":"Attar roll-on 6ml na asali marar barasa, mai ɗumin sandalwood da ƙamshin furanni mai laushi.",
+"6ml alcohol-free attar roll-on. Elegant Arabian character with a refined finish.":"Attar roll-on 6ml marar barasa. Salon Larabawa mai ƙayatarwa da kyakkyawan ƙamshi na ƙarshe.",
+"6ml concentrated alcohol-free oud attar roll-on. Deep, woody and long lasting.":"Attar roll-on oud 6ml mai ƙarfi, marar barasa. Mai zurfi, ƙamshin itace kuma mai ɗorewa."};
+var originals=new WeakMap(), applying=false;
+function translateNode(node){
+ if(!node||!node.nodeValue||!node.nodeValue.trim())return;
+ if(!originals.has(node)) originals.set(node,node.nodeValue);
+ var original=originals.get(node), trimmed=original.trim();
+ if(current==="en"){if(node.nodeValue!==original)node.nodeValue=original;return;}
+ var translated=dict[trimmed]||extraTranslations[trimmed]||productDescriptions[trimmed];
+ if(!translated && current==="ha" && / added to cart$/.test(trimmed)) translated="An saka "+trimmed.replace(/ added to cart$/,"")+" a cikin keken kaya";
+ if(!translated){
+   // Translate repeated product-description phrases and common labels without altering brand/product names.
+   var fragments=[
+    ["A rich, long-lasting concentrated perfume oil","Man turare mai ƙarfi da ƙamshi mai ɗorewa"],
+    ["A timeless fragrance","Turare mai ƙamshi marar gushewa"],
+    ["Premium concentrated oil","Man turare mai ƙarfi na musamman"],
+    ["concentrated perfume oil","man turare mai ƙarfi"],["concentrated fragrance oil","man turare mai ƙarfi"],
+    ["long-lasting fragrance","ƙamshi mai ɗorewa"],["long lasting fragrance","ƙamshi mai ɗorewa"],
+    ["Luxury attar","Attar na alfarma"],["luxury attar","attar na alfarma"],
+    ["alcohol-free","marar barasa"],["No alcohol","Babu barasa"],
+    ["A fresh and invigorating","Mai sabo da ƙarfafa rai"],["A crisp, refreshing","Mai daɗi da sanyaya rai"],
+    ["soft, floral","mai laushi, mai ƙamshin furanni"],["warm, refined character","ɗumi da ƙamshi na musamman"],
+    ["rich chocolate and warm musk","cakulan mai ƙarfi da musk mai ɗumi"],
+    ["pure white musk","farin musk tsantsa"],["everyday sophistication","kyawun yau da kullum"],
+    ["crafted for everyday","wanda aka ƙera don amfani kullum"],["crafted by Surrati","wanda Surrati ta ƙera"],
+    ["Road distance:","Nisan hanya:"],["Normal delivery fee:","Kuɗin isarwa na yau da kullum:"],
+    ["Delivery fee:","Kuɗin isarwa:"],["Found:","An samo:"],["Discount (","Rangwame ("],
+    ["premium quality","inganci na musamman"],["lasting impression","ƙamshin da ke daɗewa"],
+    ["Pure luxury in every detail","Alfarma a kowane ɓangare"],["A delightful","Mai daɗi"],
+    ["A majestic","Mai girma"],["bold, sophisticated","mai ƙarfi kuma na musamman"],
+    ["Browse","Duba"],["Add to Cart","Saka a keken kaya"],["Details","Cikakkun bayanai"]
+   ];
+   translated=trimmed;
+   fragments.forEach(function(pair){translated=translated.split(pair[0]).join(pair[1]);});
+ }
+ var lead=original.match(/^\s*/)[0],tail=original.match(/\s*$/)[0];
+ node.nodeValue=lead+translated+tail;
+}
+function translateAttrs(root){
+ var els=(root.nodeType===1?[root]:[]); if(root.querySelectorAll)els=els.concat(Array.from(root.querySelectorAll("*")));
+ els.forEach(function(el){
+  ["placeholder","aria-label","title"].forEach(function(a){
+   if(!el.hasAttribute(a))return;
+   var key="data-original-"+a;
+   if(!el.hasAttribute(key))el.setAttribute(key,el.getAttribute(a));
+   var val=el.getAttribute(key), translatedAttr=dict[val]||extraTranslations[val]||val;
+   if(current==="ha" && a==="aria-label" && val.indexOf("Remove ")===0) translatedAttr="Cire "+val.slice(7);
+   el.setAttribute(a,current==="ha"?translatedAttr:val);
+  });
+ });
+}
+function apply(lang){
+ current=lang==="ha"?"ha":"en";
+ try{localStorage.setItem(KEY,current)}catch(e){}
+ document.documentElement.lang=current==="ha"?"ha":"en";
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node;
+ while((node=walker.nextNode()))if(!node.parentElement||!["SCRIPT","STYLE"].includes(node.parentElement.tagName))translateNode(node);
+ translateAttrs(document.body);
+ document.querySelectorAll("[data-language]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-language")===current?"true":"false")});
+ var modal=document.getElementById("nawajeWelcome");
+ if(modal)modal.classList.remove("open");
+}
+function init(){
+ var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+ document.querySelectorAll("[data-language]").forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-language"))})});
+ document.querySelectorAll("[data-welcome-language]").forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-welcome-language"))})});
+ if(saved==="en"||saved==="ha")apply(saved);
+ else{
+  var modal=document.getElementById("nawajeWelcome");modal.classList.add("open");
+  document.body.style.overflow="hidden";
+  modal.querySelectorAll("[data-welcome-language]").forEach(function(b){b.addEventListener("click",function(){document.body.style.overflow=""},{once:true})});
+ }
+ var observer=new MutationObserver(function(records){
+  records.forEach(function(r){
+   r.addedNodes&&r.addedNodes.forEach(function(n){
+    if(n.nodeType===3)translateNode(n);
+    else if(n.nodeType===1){
+     var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),t;
+     while((t=w.nextNode()))if(!t.parentElement||!["SCRIPT","STYLE"].includes(t.parentElement.tagName))translateNode(t);
+     translateAttrs(n);
     }
-  };
-  function safeGet() {
-    try {
-      var value = localStorage.getItem(KEY);
-      if (value === "en" || value === "ha") return value;
-      localStorage.setItem(KEY, "en");
-    } catch (e) { /* Storage may be disabled; keep English default. */ }
-    return "en";
-  }
-  var originalText = new WeakMap();
-  function translateTextNode(node, lang) {
-    if (!node) return;
-    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
-    var original = originalText.get(node);
-    if (!original || !original.trim()) return;
-    node.nodeValue = original;
-    var trimmed = original.trim();
-    var translated = dictionaries[lang][trimmed];
-    if (translated) node.nodeValue = original.replace(trimmed, translated);
-  }
-  function applyLanguage(lang) {
-    if (lang !== "en" && lang !== "ha") lang = "en";
-    try { localStorage.setItem(KEY, lang); } catch (e) {}
-    document.documentElement.lang = lang === "ha" ? "ha" : "en";
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    var node;
-    while ((node = walker.nextNode())) {
-      if (node.parentElement && !/^(SCRIPT|STYLE|NOSCRIPT)$/i.test(node.parentElement.tagName)) {
-        translateTextNode(node, lang);
-      }
-    }
-    document.querySelectorAll("[data-language]").forEach(function (button) {
-      button.setAttribute("aria-pressed", button.getAttribute("data-language") === lang ? "true" : "false");
-    });
-  }
-  function init() {
-    var lang = safeGet();
-    document.querySelectorAll("[data-language]").forEach(function (button) {
-      button.addEventListener("click", function () { applyLanguage(button.getAttribute("data-language")); });
-    });
-    applyLanguage(lang);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+   });
+  });
+ });
+ observer.observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
+
 
 </body>
 </html>
